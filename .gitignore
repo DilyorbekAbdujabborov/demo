@@ -1,0 +1,55 @@
+# Node modules
+node_modules/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage
+coverage
+*.lcov
+.nyc_output
+
+# Build directories
+build/
+lib-cov
+
+# Dependency directories
+bower_components/
+jspm_packages/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# npm and eslint caches
+.npm
+.eslintcache
+
+# REPL history
+.node_repl_history
+
+# Packaged files
+*.tgz
+
+# Environment variables
+.env
+.env.*.local
+
+# VSCode
+.vscode/
+
+# MacOS
+.DS_Store
+
+# Custom project files
+*.har
+*.TODO

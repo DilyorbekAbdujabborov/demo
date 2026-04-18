@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITStudy Automation</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; padding: 20px; }
+    h1 { color: #38bdf8; margin-bottom: 20px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section { background: #1e293b; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    .section h2 { color: #38bdf8; margin-bottom: 15px; font-size: 18px; }
+    .btn { background: #38bdf8; color: #0f172a; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: 600; margin-right: 10px; }
+    .btn:hover { background: #0ea5e9; }
+    .btn:disabled { background: #475569; cursor: not-allowed; }
+    .btn-secondary { background: #475569; color: #e2e8f0; }
+    .btn-danger { background: #ef4444; color: #fff; }
+    .btn-danger:hover { background: #dc2626; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .result { background: #334155; padding: 15px; border-radius: 8px; margin-top: 15px; white-space: pre-wrap; font-family: monospace; font-size: 13px; max-height: 400px; overflow: auto; }
+    .status { padding: 4px 8px; border-radius: 4px; font-size: 12px; }
+    .status.running { background: #f59e0b; color: #000; }
+    .status.completed { background: #22c55e; color: #000; }
+    .status.failed { background: #ef4444; color: #fff; }
+    .status.skipped { background: #6366f1; color: #fff; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #334155; font-size: 13px; }
+    th { color: #38bdf8; }
+    .job-row:hover { background: #334155; }
+    .upload-area { border: 2px dashed #475569; padding: 40px; text-align: center; border-radius: 8px; margin-bottom: 15px; cursor: pointer; }
+    .upload-area:hover { border-color: #38bdf8; }
+    input[type="file"] { display: none; }
+    .progress-bar { height: 8px; background: #334155; border-radius: 4px; overflow: hidden; margin-top: 10px; }
+    .progress-fill { height: 100%; background: #38bdf8; transition: width 0.3s; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #22c55e; color: #000; padding: 15px 25px; border-radius: 8px; font-weight: 600; display: none; z-index: 1000; }
+    .toast.error { background: #ef4444; color: #fff; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 15px; }
+    .stat-box { background: #334155; padding: 15px; border-radius: 8px; text-align: center; flex: 1; min-width: 80px; }
+    .stat-num { font-size: 24px; font-weight: bold; color: #38bdf8; }
+    .stat-label { font-size: 12px; color: #94a3b8; }
+    .error-msg { color: #f87171; font-size: 12px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+    .data-table input, .data-table select { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; padding: 6px 8px; border-radius: 4px; width: 100%; font-size: 13px; }
+    .data-table input::placeholder { color: #64748b; }
+    .data-table input:focus, .data-table select:focus { outline: none; border-color: #38bdf8; background: #334155; }
+    .data-table .row-error { background: rgba(239, 68, 68, 0.15); }
+    .data-table .row-success { background: rgba(34, 197, 94, 0.15); }
+    .data-table .row-skipped { background: rgba(99, 102, 241, 0.15); }
+    .data-table .row-processing { background: rgba(245, 158, 11, 0.15); }
+    .data-table tr:hover { background: #2d3a4f; }
+    .data-table th { background: #0f172a; position: sticky; top: 0; z-index: 10; }
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 100; }
+    .modal-content { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #1e293b; padding: 20px; border-radius: 12px; max-width: 600px; width: 90%; max-height: 80vh; overflow: auto; }
+    .modal h3 { color: #38bdf8; margin-bottom: 15px; }
+    .modal-actions { margin-top: 15px; display: flex; gap: 10px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; color: #94a3b8; font-size: 12px; margin-bottom: 4px; }
+    .form-group input, .form-group select { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; padding: 8px 12px; border-radius: 6px; width: 100%; font-size: 14px; }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: #38bdf8; }
+    .add-row-btn { background: linear-gradient(135deg, #22c55e, #16a34a); }
+    .add-row-btn:hover { background: linear-gradient(135deg, #16a34a, #15803d); }
+    .table-actions { display: flex; gap: 5px; }
+    .btn-icon { padding: 6px 10px; font-size: 14px; }
+  </style>
+<script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div id="global-errors" style="display:none;background:#7f1d1d;color:#fecaca;padding:15px;margin-bottom:15px;border-radius:8px;max-height:200px;overflow:auto;font-family:monospace;font-size:12px;"></div>
+    <h1>🚀 ITStudy Automation Dashboard</h1>
+
+    <div class="section">
+      <h2>🎓 Certificate</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Username</label>
+          <input id="cert-username" placeholder="existing yoki auto username">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Password</label>
+          <input id="cert-password" placeholder="password">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Full Name</label>
+          <input id="cert-fullname" placeholder="ixtiyoriy">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Birth Date</label>
+          <input id="cert-birthdate" placeholder="28.12.2004">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Doc Type</label>
+          <select id="cert-doctype">
+            <option value="passport">passport</option>
+            <option value="metric">metric</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Series</label>
+          <input id="cert-series" placeholder="AA yoki I-FR">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Number</label>
+          <input id="cert-number" placeholder="1234567">
+        </div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <button class="btn" onclick="downloadCertificateDirect()">⬇ Download Certificate</button>
+        <div id="cert-status" style="color:#94a3b8;font-size:13px;"></div>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h2>📋 User Data</h2>
+      <div style="margin: 15px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div style="display: flex; gap: 10px;">
+          <button class="btn add-row-btn" onclick="addNewRow()">+ Add Row</button>
+          <button class="btn btn-secondary" onclick="document.getElementById('fileInput').click()">📁 Import to Table</button>
+          <button class="btn btn-secondary" onclick="document.getElementById('fileInputBackend').click()">📁 Import to Backend</button>
+          <button class="btn btn-secondary" onclick="downloadTemplate()">📥 Template</button>
+          <button class="btn btn-secondary" onclick="pasteUserData()">📋 Paste User</button>
+        </div>
+        <div id="action-buttons" style="display:none;">
+          <button class="btn" id="start-btn" onclick="startProcessing()">▶ Start Processing</button>
+          <button class="btn btn-danger" id="retry-btn" onclick="retryFailed()" style="display:none;">🔄 Retry Failed</button>
+          <button class="btn btn-secondary" onclick="exportReport()">📊 Export Report</button>
+          <button class="btn btn-secondary" onclick="resetUpload()">Reset</button>
+        </div>
+      </div>
+      
+      <div class="stats">
+        <div class="stat-box"><div class="stat-num" id="stat-total">0</div><div class="stat-label">Total</div></div>
+        <div class="stat-box"><div class="stat-num" id="stat-success">0</div><div class="stat-label">Success</div></div>
+        <div class="stat-box"><div class="stat-num" id="stat-failed">0</div><div class="stat-label">Failed</div></div>
+        <div class="stat-box"><div class="stat-num" id="stat-skipped">0</div><div class="stat-label">Skipped</div></div>
+        <div class="stat-box"><div class="stat-num" id="stat-processing">0</div><div class="stat-label">Processing</div></div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width: 0%"></div></div>
+      <input type="file" id="fileInput" accept=".xlsx" onchange="handleFileUpload(event)" style="display:none;">
+      <input type="file" id="fileInputBackend" accept=".xlsx" onchange="handleFileUploadBackend(event)" style="display:none;">
+      
+      <div style="max-height: 500px; overflow: auto; margin-top: 15px;">
+        <table class="data-table" id="data-table">
+          <thead>
+            <tr>
+              <th style="width:40px;">#</th>
+              <th style="width:70px;">Class</th>
+              <th>fullName</th>
+              <th>username</th>
+              <th>password</th>
+              <th style="width:90px;">docType</th>
+              <th style="width:120px;">birthDate</th>
+              <th style="width:70px;">series</th>
+              <th style="width:90px;">number</th>
+              <th style="width:80px;">Status</th>
+              <th style="width:60px;">Error</th>
+              <th style="width:70px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="data-tbody">
+            <tr><td colspan="11" style="text-align:center;color:#64748b;padding:40px;">No data. Click "+ Add Row" or "Import Excel" to add users.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>📋 Jobs</h2>
+      <div style="display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap;">
+        <button class="btn" onclick="loadJobs()">Refresh</button>
+        <button class="btn btn-secondary" onclick="exportAllJobsReport()">📊 Export All</button>
+        <button class="btn btn-secondary" onclick="exportUniqueJobs()">📊 Export Unique</button>
+        <button class="btn btn-secondary" onclick="fillAllPinfl()">🔍 Fill JSHSHIR (PINFL)</button>
+        <button class="btn btn-secondary" onclick="setAllAddresses()">📍 Set Addresses</button>
+        <button class="btn btn-danger" onclick="clearJobs()">Clear All</button>
+      </div>
+      <div id="fill-pinfl-status" style="display:none;background:#334155;padding:10px;border-radius:6px;margin-bottom:15px;">
+        <span id="fill-pinfl-progress"></span>
+      </div>
+      <div id="jobs-result"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="modal" id="edit-modal">
+    <div class="modal-content">
+      <h3>✏️ Edit Row</h3>
+      <div id="edit-form"></div>
+      <div class="modal-actions">
+        <button class="btn" onclick="saveEdit()">Save</button>
+        <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="job-detail-modal">
+    <div class="modal-content" style="max-width: 800px;">
+      <h3>📋 Job Details</h3>
+      <div id="job-detail-content"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="document.getElementById('job-detail-modal').style.display='none'">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="error-modal">
+    <div class="modal-content">
+      <h3>❌ Error Details</h3>
+      <pre class="result" id="error-details"></pre>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="document.getElementById('error-modal').style.display='none'">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script>
+    const API = '';
+    const socket = io();
+    let uploadedData = [];
+    let rowResults = [];
+    let editIndex = -1;
+    var currentJobId = null;
+
+    socket.on('connect', function() {
+      console.log('[socket] connected:', socket.id);
+      showToast('[WS] Connected: ' + socket.id);
+    });
+    socket.on('disconnect', function() {
+      console.log('[socket] disconnected');
+      showToast('[WS] Disconnected', true);
+    });
+    socket.on('connect_error', function(err) {
+      console.log('[socket] connect_error:', err.message);
+      showToast('[WS] Connection error: ' + err.message, true);
+    });
+    socket.on('error', function(err) {
+      console.log('[socket] error:', err);
+      showToast('[WS] Error: ' + err, true);
+    });
+    socket.on('job-progress', function(data) {
+      console.log('[socket] job-progress:', data);
+      currentJobId = data.jobId;
+      var processed = data.processed || 0;
+      var total = data.total || 1;
+      var percent = Math.round(processed / total * 100);
+      var progressFill = document.getElementById('progress-fill');
+      if (progressFill) progressFill.style.width = percent + '%';
+      var statProcessing = document.getElementById('stat-processing');
+      if (statProcessing) statProcessing.textContent = processed + '/' + total + ' (' + percent + '%)';
+      var statSuccess = document.getElementById('stat-success');
+      if (statSuccess) statSuccess.textContent = data.success || 0;
+      var statFailed = document.getElementById('stat-failed');
+      if (statFailed) statFailed.textContent = data.failed || 0;
+    });
+    socket.on('user-processed', function(data) {
+      console.log('[socket] user-processed:', data);
+      var statSuccess = document.getElementById('stat-success');
+      if (statSuccess) statSuccess.textContent = parseInt(statSuccess.textContent) + 1;
+    });
+    socket.on('user-result', function(data) {
+      console.log('[socket] user-result:', data);
+      var idx = data.index;
+      rowResults[idx] = { status: data.status, error: data.error, skipped: data.skipped };
+      var statusEl = document.getElementById('status-' + idx);
+      var errorEl = document.getElementById('error-' + idx);
+      if (statusEl) {
+        statusEl.textContent = data.status === 'success' ? '✓ Done' : '✗ Failed';
+        statusEl.className = 'status ' + data.status;
+      }
+      if (errorEl && data.error) {
+        errorEl.textContent = 'View';
+        errorEl.setAttribute('title', data.error);
+      }
+      var statSuccess = document.getElementById('stat-success');
+      var statFailed = document.getElementById('stat-failed');
+      if (data.status === 'success' && statSuccess) {
+        statSuccess.textContent = parseInt(statSuccess.textContent) + 1;
+      } else if (data.status === 'failed' && statFailed) {
+        statFailed.textContent = parseInt(statFailed.textContent) + 1;
+      }
+    });
+    socket.on('audit-event', function(data) {
+      console.log('[socket] audit-event:', data);
+    });
+
+    window.onerror = function(msg, url, line, col, error) {
+      var errorMsg = '[Error] ' + msg + ' at line ' + line;
+      console.error('[Global Error]', errorMsg);
+      var errorsDiv = document.getElementById('global-errors');
+      if (errorsDiv) {
+        errorsDiv.innerHTML = errorsDiv.innerHTML + '<div>' + errorMsg + '</div>';
+        errorsDiv.style.display = 'block';
+      }
+      return false;
+    };
+
+    window.onunhandledrejection = function(event) {
+      var errorMsg = '[Unhandled Promise] ' + event.reason;
+      console.error('[Promise Error]', errorMsg);
+      var errorsDiv = document.getElementById('global-errors');
+      if (errorsDiv) {
+        errorsDiv.innerHTML = errorsDiv.innerHTML + '<div>' + errorMsg + '</div>';
+        errorsDiv.style.display = 'block';
+      }
+    };
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.className = 'toast' + (isError ? ' error' : '');
+      toast.style.display = 'block';
+      setTimeout(() => toast.style.display = 'none', 4000);
+    }
+
+    function renderDataTable() {
+      const tbody = document.getElementById('data-tbody');
+      if (uploadedData.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;color:#64748b;padding:40px;">No data. Click "+ Add Row" or "Import Excel" to add users.</td></tr>';
+        return;
+      }
+      let html = '';
+      const getStatusInfo = (row, result) => {
+        if (result.status === 'success' || result.skipped) {
+          return { class: 'row-success', text: '✓ Done' };
+        }
+        if (result.status === 'failed') {
+          return { class: 'row-error', text: '✗ Failed' };
+        }
+        if (result.status === 'skipped') {
+          return { class: 'row-skipped', text: '⏭ Skipped' };
+        }
+        if (result.status === 'processing') {
+          return { class: 'row-processing', text: '⏳ Processing' };
+        }
+        return { class: '', text: '⏳ Pending' };
+      };
+      for (let i = 0; i < uploadedData.length; i++) {
+        const row = uploadedData[i];
+        const result = rowResults[i] || {};
+        const statusInfo = getStatusInfo(row, result);
+        const error = result.error || '';
+        html += `<tr class="${statusInfo.class}">
+          <td>${i + 1}</td>
+          <td><input type="number" value="${(row.classId || '')}" placeholder="0" style="width:60px" onchange="updateRow(${i}, 'classId', this.value)"></td>
+          <td><input type="text" value="${(row.fullName || '')}" placeholder="Full Name" onchange="handleFullNameChange(${i}, this.value)"></td>
+          <td><input type="text" value="${(row.username || '')}" placeholder="username" onchange="updateRow(${i}, 'username', this.value)"></td>
+          <td><input type="text" value="${(row.password || '')}" placeholder="password" onchange="updateRow(${i}, 'password', this.value)"></td>
+          <td><select onchange="updateRow(${i}, 'docType', this.value)">
+            <option value="passport" ${row.docType === 'passport' ? 'selected' : ''}>Passport</option>
+            <option value="metric" ${row.docType === 'metric' ? 'selected' : ''}>Metric</option>
+          </select></td>
+          <td><input type="text" value="${row.birthDate || ''}" placeholder="DD.MM.YYYY" style="width:110px" onchange="updateRow(${i}, 'birthDate', this.value)" onpaste="handleDatePaste(event, ${i})"></td>
+          <td><input type="text" value="${(row.documentSeries || '')}" placeholder="AA" style="width:60px" onpaste="handleDocPaste(event, ${i})"></td>
+          <td><input type="text" value="${(row.documentNumber || '')}" placeholder="1234567" style="width:80px" onchange="updateRow(${i}, 'documentNumber', this.value)"></td>
+          <td><span id="status-${i}" class="status ${result.status || ''}">${statusInfo.text}</span></td>
+          <td class="error-msg" title="${error}" onclick="showError('${(error || '').replace(/'/g, "\\'")}')" id="error-${i}">${error ? 'View' : '-'}</td>
+          <td>
+            <div class="table-actions">
+              <button class="btn btn-sm btn-icon" onclick="deleteRow(${i})" title="Delete">🗑️</button>
+              ${result.status === 'failed' ? `<button class="btn btn-sm btn-icon" onclick="retryRow(${i})" title="Retry">🔄</button>` : ''}
+            </div>
+          </td>
+        </tr>`;
+      }
+      tbody.innerHTML = html;
+    }
+
+    function updateRow(index, field, value) {
+      uploadedData[index][field] = value;
+    }
+
+    function handleFullNameChange(index, fullName) {
+      uploadedData[index].fullName = fullName;
+      if (!uploadedData[index].username && fullName) {
+        uploadedData[index].username = generateUsername(fullName);
+      }
+      renderDataTable();
+    }
+
+    function handleDocPaste(e, index) {
+      e.preventDefault();
+      const text = (e.clipboardData || window.clipboardData).getData('text');
+      const match = text.match(/^([A-Za-z]{2})\s*(\d+)$/);
+      if (match) {
+        updateRow(index, 'documentSeries', match[1].toUpperCase());
+        updateRow(index, 'documentNumber', match[2]);
+      } else {
+        updateRow(index, 'documentSeries', text.substring(0, 2).toUpperCase());
+        if (text.length > 2) updateRow(index, 'documentNumber', text.substring(2));
+      }
+      renderDataTable();
+    }
+
+    function parseDateStr(str) {
+      if (!str) return '';
+      const m = String(str).match(/(\d{1,2})[\/\.](\d{1,2})[\/\.](\d{4})/);
+      if (!m) return '';
+      let p1 = parseInt(m[1]);
+      let p2 = parseInt(m[2]);
+      const year = m[3];
+      let day, month;
+      if (p1 > 12 && p2 <= 12) { day = p1; month = p2; }
+      else if (p2 > 12 && p1 <= 12) { month = p1; day = p2; }
+      else { day = p1; month = p2; }
+      return year + '-' + month.toString().padStart(2,'0') + '-' + day.toString().padStart(2,'0');
+    }
+
+    function generateUsername(fullName) {
+      if (!fullName) return 'USER';
+      const cyrillicToLatin = {
+        'А': 'A', 'Б': 'B', 'В': 'V', 'Г': 'G', 'Д': 'D', 'Е': 'E', 'Ё': 'YO', 'Ж': 'J', 'З': 'Z', 'И': 'I',
+        'Й': 'Y', 'К': 'K', 'Л': 'L', 'М': 'M', 'Н': 'N', 'О': 'O', 'П': 'P', 'Р': 'R', 'С': 'S', 'Т': 'T',
+        'У': 'U', 'Ф': 'F', 'Х': 'H', 'Ц': 'C', 'Ч': 'CH', 'Ш': 'SH', 'Щ': 'SH', 'Ъ': '', 'Ы': 'I', 'Ь': '',
+        'Э': 'E', 'Ю': 'YU', 'Я': 'YA', 'Қ': 'Q', 'Ғ': 'G', 'Ҳ': 'H', 'Ҷ': 'J', 'Ў': 'O',
+        'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'е': 'e', 'ё': 'yo', 'ж': 'j', 'з': 'z', 'и': 'i',
+        'й': 'y', 'к': 'k', 'л': 'l', 'м': 'm', 'н': 'n', 'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't',
+        'у': 'u', 'ф': 'f', 'х': 'h', 'ц': 'c', 'ч': 'ch', 'ш': 'sh', 'щ': 'sh', 'ъ': '', 'ы': 'i', 'ь': '',
+        'э': 'e', 'ю': 'yu', 'я': 'ya', 'қ': 'q', 'ғ': 'g', 'ҳ': 'h', 'ҷ': 'j', 'ў': 'o',
+      };
+      const toLatin = (str) => str.split('').map(c => cyrillicToLatin[c] || c).join('').replace(/[^a-zA-Z]/g, '');
+      const parts = fullName.trim().split(/\s+/);
+      const lastName = toLatin(parts[0] || 'USER');
+      const firstName = toLatin(parts[1] || 'NAME');
+      return lastName + '_' + firstName;
+    }
+
+    function handleDatePaste(e, index) {
+      e.preventDefault();
+      const text = (e.clipboardData || window.clipboardData).getData('text');
+      const parsed = parseDateStr(text.trim());
+      updateRow(index, 'birthDate', parsed || text.trim());
+      renderDataTable();
+    }
+
+    function pasteUserData() {
+      const text = prompt('Paste user data (FullName\\nUsername\\nPassword\\nDate\\nSeries\\nNumber)');
+      if (!text) return;
+      const parts = text.split(/[\n\t]+/).map(p => p.trim()).filter(p => p);
+      if (parts.length < 6) { showToast('Not enough data', true); return; }
+      
+      let dateIdx = -1;
+      for (let i = 0; i < parts.length; i++) {
+        if (parts[i].match(/^\d{2}[\/\.]\d{2}[\/\.]\d{4}$/)) { dateIdx = i; break; }
+      }
+      
+      let fullName, username, password, birthDate, docSeries, docNumber;
+      if (dateIdx === 1 && parts.length >= 6) {
+        fullName = parts[0];
+        birthDate = parseDateStr(parts[1]);
+        docSeries = (parts[2] || '').toUpperCase();
+        docNumber = parts[3] || '';
+        username = parts[4] || '';
+        password = parts[5] || 'HAZILLASHMA';
+      } else if (dateIdx === 3 && parts.length >= 6) {
+        fullName = parts[0];
+        username = parts[1];
+        password = parts[2] || 'HAZILLASHMA';
+        birthDate = parseDateStr(parts[3]);
+        docSeries = (parts[4] || '').toUpperCase();
+        docNumber = parts[5] || '';
+      } else {
+        fullName = parts[0];
+        username = parts[1] || parts[4] || '';
+        password = parts[2] || 'HAZILLASHMA';
+        docSeries = (parts[4] || parts[2] || '').toUpperCase();
+        docNumber = parts[5] || parts[3] || '';
+      }
+      
+      if (!username && fullName) username = generateUsername(fullName);
+      
+      const newRow = { classId: 0, fullName, username, password, docType: 'passport', birthDate, documentSeries: docSeries, documentNumber: docNumber };
+      uploadedData.push(newRow);
+      rowResults.push({});
+      document.getElementById('stat-total').textContent = uploadedData.length;
+      document.getElementById('action-buttons').style.display = 'flex';
+      renderDataTable();
+      showToast('User added: ' + newRow.username);
+    }
+
+    function deleteRow(index) {
+      uploadedData.splice(index, 1);
+      rowResults.splice(index, 1);
+      document.getElementById('stat-total').textContent = uploadedData.length;
+      renderDataTable();
+    }
+
+    function addNewRow() {
+      const newRow = { classId: 0, fullName: '', username: '', password: 'HAZILLASHMA', docType: 'passport', birthDate: '', documentSeries: '', documentNumber: '' };
+      uploadedData.push(newRow);
+      rowResults.push({});
+      document.getElementById('stat-total').textContent = uploadedData.length;
+      document.getElementById('action-buttons').style.display = 'flex';
+      renderDataTable();
+    }
+
+    function showError(error) {
+      if (!error) return;
+      document.getElementById('error-details').textContent = error;
+      document.getElementById('error-modal').style.display = 'block';
+    }
+
+    async function downloadTemplate() {
+      try {
+        const res = await fetch(API + '/api/template/download');
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'itstudy_template.xlsx';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Template downloaded!');
+      } catch (e) { showToast('Error: ' + e.message, true); }
+    }
+
+    function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, { type: 'array' });
+        const sheet = workbook.Sheets[workbook.SheetNames[0]];
+        const rawData = XLSX.utils.sheet_to_json(sheet, { raw: true, defval: '' });
+        
+        uploadedData = rawData.map(row => {
+          let birthDate = '';
+          if (row.birthDate) {
+            if (typeof row.birthDate === 'number') {
+              const excelDate = new Date((row.birthDate - 25569) * 86400 * 1000);
+              birthDate = excelDate.toISOString().split('T')[0];
+            } else if (typeof row.birthDate === 'string') {
+              birthDate = parseDateStr(row.birthDate) || String(row.birthDate);
+            }
+          }
+          const rowFullName = row.fullName || row.fullname || '';
+          return {
+            classId: Number(row.classId || row.classid || 0),
+            fullName: rowFullName,
+            username: row.username || (rowFullName ? generateUsername(rowFullName) : ''),
+            password: row.password || 'HAZILLASHMA',
+            docType: (row.docType || row.doctype || 'passport').toLowerCase(),
+            birthDate,
+            documentSeries: (row.documentSeries || row.documentseries || row.seria || '').toUpperCase(),
+            documentNumber: row.documentNumber || row.documentnumber || row.number || ''
+          };
+        });
+        
+        rowResults = uploadedData.map(() => ({}));
+        document.getElementById('stat-total').textContent = uploadedData.length;
+        document.getElementById('action-buttons').style.display = 'flex';
+        renderDataTable();
+        showToast('Loaded ' + uploadedData.length + ' rows');
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function handleFileUploadBackend(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (!confirm('Send Excel file directly to backend?')) { event.target.value = ''; return; }
+      const formData = new FormData();
+      formData.append('file', file);
+      const statusDiv = document.getElementById('fill-pinfl-status');
+      const progressSpan = document.getElementById('fill-pinfl-progress');
+      statusDiv.style.display = 'block';
+      progressSpan.textContent = 'Uploading...';
+      
+      fetch(API + '/api/import', { method: 'POST', body: formData })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          progressSpan.textContent = 'Import started: ' + data.rowCount + ' rows';
+          showToast('Import started!');
+          pollImportJob(data.jobId);
+        } else {
+          progressSpan.textContent = 'Error: ' + data.error;
+          showToast('Error: ' + data.error, true);
+        }
+      })
+      .catch(e => { progressSpan.textContent = 'Error: ' + e.message; showToast('Error: ' + e.message, true); });
+      event.target.value = '';
+    }
+
+    async function pollImportJob(jobId) {
+      const statusDiv = document.getElementById('fill-pinfl-status');
+      const progressSpan = document.getElementById('fill-pinfl-progress');
+      const check = async () => {
+        try {
+          const res = await fetch(API + '/api/import/status/' + jobId);
+          const data = await res.json();
+          const currentStep = (data.steps || []).slice(-1)[0];
+          progressSpan.textContent = (currentStep?.label || 'Processing') + ': ' + (currentStep?.log || currentStep?.message || '');
+          
+          if (currentStep?.log) {
+            const [done, total] = currentStep.log.split('/').map(Number);
+            if (total > 0) document.getElementById('progress-fill').style.width = (done/total*100)+'%';
+          }
+          
+          if (data.status === 'completed') {
+            const result = data.result || {};
+            document.getElementById('stat-success').textContent = result.succeeded || 0;
+            document.getElementById('stat-failed').textContent = result.failed || 0;
+            document.getElementById('progress-fill').style.width = '100%';
+            showToast('Done! Success: ' + (result.succeeded||0));
+            setTimeout(() => { statusDiv.style.display = 'none'; }, 5000);
+            loadJobs();
+          } else if (data.status === 'failed') {
+            showToast('Failed', true);
+            setTimeout(() => { statusDiv.style.display = 'none'; }, 5000);
+          } else {
+            setTimeout(check, 3000);
+          }
+        } catch (e) { showToast('Error: ' + e.message, true); setTimeout(() => { statusDiv.style.display = 'none'; }, 5000); }
+      };
+      check();
+    }
+
+    async function startProcessing() {
+      if (uploadedData.length === 0) return;
+      if (!confirm('Process ' + uploadedData.length + ' rows in backend?')) return;
+      
+      const statusDiv = document.getElementById('fill-pinfl-status');
+      const progressSpan = document.getElementById('fill-pinfl-progress');
+      statusDiv.style.display = 'block';
+      progressSpan.textContent = 'Sending...';
+      
+      try {
+        const res = await fetch(API + '/api/import', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ rows: uploadedData }) });
+        const data = await res.json();
+        if (data.success) {
+          progressSpan.textContent = 'Running: ' + data.rowCount;
+          showToast('Started!');
+          document.getElementById('start-btn').disabled = true;
+          pollImportJob(data.jobId);
+        } else { progressSpan.textContent = 'Error: ' + data.error; showToast('Error: ' + data.error, true); }
+      } catch (e) { progressSpan.textContent = 'Error: ' + e.message; showToast('Error: ' + e.message, true); }
+    }
+
+    async function retryRow(index) {
+      const row = uploadedData[index];
+      document.getElementById('stat-processing').textContent = 'Retry ' + (index+1);
+      try {
+        const res = await fetch(API + '/api/bulk/row', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(row) });
+        const data = await res.json();
+        if (res.ok) {
+          rowResults[index] = { status: 'success', error: '' };
+          document.getElementById('stat-success').textContent = parseInt(document.getElementById('stat-success').textContent) + 1;
+        } else { rowResults[index] = { status: 'failed', error: data.details || data.error }; }
+      } catch (e) { rowResults[index] = { status: 'failed', error: e.message }; }
+      renderDataTable();
+      setTimeout(loadJobs, 1000);
+    }
+
+    async function downloadCertificateDirect() {
+      const statusEl = document.getElementById('cert-status');
+      const payload = {
+        username: document.getElementById('cert-username').value.trim(),
+        password: document.getElementById('cert-password').value.trim(),
+        fullName: document.getElementById('cert-fullname').value.trim(),
+        birthDate: document.getElementById('cert-birthdate').value.trim(),
+        docType: document.getElementById('cert-doctype').value,
+        documentSeries: document.getElementById('cert-series').value.trim(),
+        documentNumber: document.getElementById('cert-number').value.trim(),
+      };
+
+      if (!payload.password) {
+        showToast('Password required', true);
+        return;
+      }
+
+      statusEl.textContent = 'Processing...';
+
+      try {
+        const res = await fetch(API + '/api/certificate/download', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({ error: 'Certificate download failed' }));
+          throw new Error(err.details || err.error || 'Certificate download failed');
+        }
+
+        const blob = await res.blob();
+        const disposition = res.headers.get('content-disposition') || '';
+        const match = disposition.match(/filename="?([^"]+)"?/i);
+        const filename = match ? match[1] : 'certificate.pdf';
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+
+        statusEl.textContent = 'Certificate downloaded';
+        showToast('Certificate downloaded');
+        setTimeout(loadJobs, 800);
+      } catch (e) {
+        statusEl.textContent = 'Error: ' + e.message;
+        showToast('Error: ' + e.message, true);
+      }
+    }
+
+    async function retryFailed() {
+      const failedIndexes = uploadedData.map((_, i) => i).filter(i => rowResults[i]?.status === 'failed');
+      if (failedIndexes.length === 0) return;
+      document.getElementById('start-btn').disabled = true;
+      let success = 0, failed = 0;
+      for (let i = 0; i < failedIndexes.length; i++) {
+        const idx = failedIndexes[i];
+        document.getElementById('stat-processing').textContent = 'Retry ' + (i+1) + '/' + failedIndexes.length;
+        document.getElementById('progress-fill').style.width = ((i+1)/failedIndexes.length*100)+'%';
+        try {
+          const res = await fetch(API + '/api/bulk/row', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(uploadedData[idx]) });
+          const data = await res.json();
+          if (res.ok) { success++; rowResults[idx] = { status: 'success', error: '' }; }
+          else { failed++; rowResults[idx] = { status: 'failed', error: data.details || data.error }; }
+        } catch (e) { failed++; rowResults[idx] = { status: 'failed', error: e.message }; }
+        renderDataTable();
+      }
+      document.getElementById('stat-success').textContent = parseInt(document.getElementById('stat-success').textContent) + success;
+      document.getElementById('stat-failed').textContent = failed;
+      document.getElementById('start-btn').disabled = false;
+      showToast('Retry done: ' + success + ' ok, ' + failed + ' failed');
+      setTimeout(loadJobs, 2000);
+    }
+
+    function resetUpload() {
+      uploadedData = [];
+      rowResults = [];
+      document.getElementById('fileInput').value = '';
+      document.getElementById('action-buttons').style.display = 'none';
+      ['stat-total','stat-success','stat-failed','stat-skipped','stat-processing'].forEach(id => document.getElementById(id).textContent = '0');
+      document.getElementById('progress-fill').style.width = '0%';
+      renderDataTable();
+    }
+
+    function exportReport() {
+      if (uploadedData.length === 0) return;
+      const reportData = uploadedData.map((row, i) => ({ '#': i+1, ...row, Status: (rowResults[i] || {}).status, Error: (rowResults[i] || {}).error }));
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.json_to_sheet(reportData);
+      XLSX.utils.book_append_sheet(wb, ws, 'Report');
+      const now = new Date();
+      XLSX.writeFile(wb, `report_${now.toISOString().split('T')[0]}.xlsx`);
+      showToast('Exported!');
+    }
+
+    function closeModal() { document.getElementById('edit-modal').style.display = 'none'; }
+
+    async function loadJobs() {
+      try {
+        const res = await fetch(API + '/api/jobs');
+        const data = await res.json();
+        if (!data.jobs?.length) { document.getElementById('jobs-result').innerHTML = '<p style="color:#94a3b8;">No jobs</p>'; return; }
+        let html = '<table><thead><tr><th>ID</th><th>Status</th><th>Type</th><th>Summary</th><th>Steps</th><th>Created</th></tr></thead><tbody>';
+        for (const job of data.jobs) {
+          var fullId = (job.id || job._id || '').toString();
+          html += `<tr class="job-row" onclick="showJobDetail('${fullId}')" style="cursor:pointer">
+            <td style="color:#64748b;font-size:11px;">${fullId.slice(-6)}</td>
+            <td><span class="status ${job.status}">${job.status}</span></td>
+            <td>${job.type}</td>
+            <td>${job.summary||'-'}</td>
+            <td><span style="color:#38bdf8;">${job.steps?.length||0}</span></td>
+            <td style="color:#64748b;font-size:12px;">${new Date(job.createdAt).toLocaleString()}</td>
+          </tr>`;
+        }
+        html += '</tbody></table>';
+        document.getElementById('jobs-result').innerHTML = html;
+      } catch (e) { document.getElementById('jobs-result').innerHTML = '<div style="color:#ef4444;">Error: '+e.message+'</div>'; }
+    }
+
+    async function showJobDetail(jobId) {
+      try {
+        if (!jobId || jobId.length !== 24) {
+          showToast('Invalid job ID', true);
+          return;
+        }
+        const res = await fetch(API + '/api/jobs/' + jobId);
+        if (!res.ok) {
+          const err = await res.json();
+          showToast(err.error || 'Job not found', true);
+          return;
+        }
+        const data = await res.json();
+        const job = data.job;
+        const auditRes = await fetch(API + '/api/jobs/' + jobId + '/audits');
+        const auditData = await auditRes.json();
+        let html = '<div style="margin-bottom:20px;">';
+        html += '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:20px;">';
+        html += '<div style="background:#334155;padding:15px;border-radius:8px;"><div style="color:#94a3b8;font-size:12px;">Status</div><div><span class="status '+job.status+'">'+job.status+'</span></div></div>';
+        html += '<div style="background:#334155;padding:15px;border-radius:8px;"><div style="color:#94a3b8;font-size:12px;">Type</div><div style="color:#e2e8f0;">'+job.type+'</div></div>';
+        html += '<div style="background:#334155;padding:15px;border-radius:8px;"><div style="color:#94a3b8;font-size:12px;">Created</div><div style="color:#e2e8f0;">'+new Date(job.createdAt).toLocaleString()+'</div></div>';
+        html += '</div>';
+        if (job.steps?.length) {
+          html += '<div style="color:#94a3b8;font-size:12px;margin-bottom:10px;">Steps:</div><div style="display:flex;flex-direction:column;gap:8px;">';
+          for (const step of job.steps) {
+            const stepStatus = step.status === 'completed' ? '✅' : (step.status === 'failed' ? '❌' : '⏳');
+            html += '<div style="background:#1e293b;padding:10px;border-radius:6px;display:flex;justify-content:space-between;"><div><span style="color:#64748b;font-size:11px;">'+step.label+'</span><span style="margin-left:10px;">'+stepStatus+' '+step.status+'</span></div><div style="color:#94a3b8;font-size:12px;">'+(step.message||'-')+'</div></div>';
+          }
+          html += '</div>';
+        }
+        if (auditData.events?.length) {
+          html += '<div style="margin-top:20px;"><div style="color:#94a3b8;font-size:12px;margin-bottom:10px;">Audit:</div><div style="display:flex;flex-direction:column;gap:8px;max-height:280px;overflow:auto;">';
+          for (const event of auditData.events) {
+            html += '<div style="background:#0f172a;padding:10px;border-radius:6px;">'
+              + '<div style="display:flex;justify-content:space-between;gap:10px;"><div><strong>' + event.action + '</strong> <span class="status ' + (event.status === 'info' ? 'skipped' : event.status) + '">' + event.status + '</span></div>'
+              + '<div style="color:#64748b;font-size:11px;">' + new Date(event.createdAt).toLocaleString() + ' | ' + (event.instanceId || '-') + '</div></div>'
+              + '<div style="margin-top:6px;color:#cbd5e1;">' + (event.message || '-') + '</div>'
+              + (event.details ? '<pre style="margin-top:8px;background:#111827;padding:8px;border-radius:6px;overflow:auto;">' + JSON.stringify(event.details, null, 2) + '</pre>' : '')
+              + '</div>';
+          }
+          html += '</div></div>';
+        }
+        if (job.result) html += '<pre style="background:#0f172a;padding:12px;border-radius:6px;max-height:300px;overflow:auto;">'+JSON.stringify(job.result, null, 2)+'</pre>';
+        html += '</div>';
+        document.getElementById('job-detail-content').innerHTML = html;
+        document.getElementById('job-detail-modal').style.display = 'block';
+      } catch (e) { showToast('Error: ' + e.message, true); }
+    }
+
+    async function clearJobs() {
+      if (!confirm('Clear all jobs?')) return;
+      try {
+        const res = await fetch(API + '/api/jobs/mark-cleared', { method: 'POST' });
+        const data = await res.json();
+        showToast(data.message || 'Done');
+        setTimeout(loadJobs, 1000);
+      } catch (e) { showToast('Error: ' + e.message, true); }
+    }
+
+    async function exportAllJobsReport() {
+      try {
+        showToast('Starting export...');
+        const res = await fetch(API + '/api/jobs/export', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ unique: false }) });
+        const data = await res.json();
+        if (res.ok) { showToast('Export started!'); pollExportJob(data.jobId); }
+        else { showToast('Error: ' + data.error, true); }
+      } catch (e) { showToast('Error: ' + e.message, true); }
+    }
+
+    async function exportUniqueJobs() {
+      try {
+        showToast('Starting unique export...');
+        const res = await fetch(API + '/api/jobs/export', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ unique: true }) });
+        const data = await res.json();
+        if (res.ok) { showToast('Export started!'); pollExportJob(data.jobId); }
+        else { showToast('Error: ' + data.error, true); }
+      } catch (e) { showToast('Error: ' + e.message, true); }
+    }
+
+    async function pollExportJob(jobId) {
+      const statusDiv = document.getElementById('fill-pinfl-status');
+      const progressSpan = document.getElementById('fill-pinfl-progress');
+      statusDiv.style.display = 'block';
+      const check = async () => {
+        try {
+          const res = await fetch(API + '/api/jobs/export/status/' + jobId);
+          const data = await res.json();
+          progressSpan.textContent = (data.steps||[]).slice(-1)[0]?.label + ': ' + ((data.steps||[]).slice(-1)[0]?.message||'');
+          if (data.status === 'completed') {
+            const blob = await fetch(API + '/api/jobs/export/download/' + jobId).then(r => r.blob());
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'jobs.xlsx'; a.click();
+            URL.revokeObjectURL(url);
+            showToast('Exported!');
+            setTimeout(() => statusDiv.style.display = 'none', 5000);
+          } else if (data.status === 'failed') { showToast('Failed', true); setTimeout(() => statusDiv.style.display = 'none', 5000); }
+          else { setTimeout(check, 2000); }
+        } catch (e) { showToast('Error: ' + e.message, true); setTimeout(() => statusDiv.style.display = 'none', 5000); }
+      };
+      check();
+    }
+
+    async function fillAllPinfl() {
+      if (!confirm('Fill PINFL for all users?')) return;
+      const statusDiv = document.getElementById('fill-pinfl-status');
+      const progressSpan = document.getElementById('fill-pinfl-progress');
+      statusDiv.style.display = 'block';
+      try {
+        progressSpan.textContent = 'Starting...';
+        const res = await fetch(API + '/api/users/fill-pinfl', { method: 'POST' });
+        const data = await res.json();
+        progressSpan.textContent = data.message || 'Done';
+        showToast(data.message || 'Done');
+      } catch (e) { progressSpan.textContent = 'Error: ' + e.message; showToast('Error: ' + e.message, true); }
+      setTimeout(() => statusDiv.style.display = 'none', 5000);
+    }
+
+    async function setAllAddresses() {
+      if (!confirm('Set addresses for all users?')) return;
+      const statusDiv = document.getElementById('fill-pinfl-status');
+      const progressSpan = document.getElementById('fill-pinfl-progress');
+      statusDiv.style.display = 'block';
+      try {
+        progressSpan.textContent = 'Starting...';
+        const res = await fetch(API + '/api/users/set-all-addresses', { method: 'POST' });
+        const data = await res.json();
+        progressSpan.textContent = data.message || 'Done';
+        showToast(data.message || 'Done');
+      } catch (e) { progressSpan.textContent = 'Error: ' + e.message; showToast('Error: ' + e.message, true); }
+      setTimeout(() => statusDiv.style.display = 'none', 5000);
+    }
+
+    loadJobs();
+  </script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+curl 'https://api.itstudy.uz/api/LMS/QuizResult/CheckQuizAndSaveResult?courseId=2248' \
+  -H 'accept: application/json' \
+  -H 'accept-language: uz-Latn-UZ' \
+  -H 'authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoibXVoYW1tYWRqb25vdmFfbW9oaWNoZWhyYSIsImp0aSI6IjIzMTIyYjQ4LWZiMTYtNDBiOS1iNTc1LWM3MjMyOWQ5ZmVkZiIsIkZ1bGxOYW1lIjoiTU9ISUNIRUhSQSBNVUhBTU1BREpPTk9WQSBNVVJPRElMIFFJWkkiLCJJZCI6IjI0MzExOCIsIlNwSW5zdGl0dXRpb25JZCI6IjAiLCJTdGFmZklkIjoiMjMyMDAyIiwiU3RhZmZJbWFnZUZpbGVJZCI6IiIsIlN0dWRlbnRJZCI6IiIsIk1haW5Sb2xlSWQiOiI0IiwiQWxsUm9sZXMiOiLQodGC0YPQtNC10L3RgiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6ItCh0YLRg9C00LXQvdGCIiwiZXhwIjoxNzc2NDI3NjkyLCJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjYxOTU1IiwiYXVkIjoiaHR0cDovL2xvY2FsaG9zdDo0MjAwIn0.ZebsEkLxV9X2Ww5tY1NQwLsmD4s94KOZDSFq8wygIoY' \
+  -H 'content-type: application/json' \
+  -H 'origin: https://itstudy.uz' \
+  -H 'priority: u=1, i' \
+  -H 'referer: https://itstudy.uz/' \
+  -H 'sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'sec-ch-ua-platform: "Linux"' \
+  -H 'sec-fetch-dest: empty' \
+  -H 'sec-fetch-mode: cors' \
+  -H 'sec-fetch-site: same-site' \
+  -H 'user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36' \
+  --data-raw '{"quizId":383,"usedTimeForQuizz":5,"quizQuestions":[{"quizQuestionId":1671,"answers":[{"answerId":6256,"state":false},{"answerId":6257,"state":false},{"answerId":6255,"state":true},{"answerId":6258,"state":false}]},{"quizQuestionId":1674,"answers":[{"answerId":6270,"state":false},{"answerId":6267,"state":false},{"answerId":6268,"state":false},{"answerId":6269,"state":true}]},{"quizQuestionId":1673,"answers":[{"answerId":6264,"state":false},{"answerId":6263,"state":true},{"answerId":6266,"state":false},{"answerId":6265,"state":false}]},{"quizQuestionId":1675,"answers":[{"answerId":6271,"state":true},{"answerId":6272,"state":false},{"answerId":6273,"state":false},{"answerId":6274,"state":false}]},{"quizQuestionId":1676,"answers":[{"answerId":6277,"state":false},{"answerId":6276,"state":false},{"answerId":6275,"state":true},{"answerId":6278,"state":false}]},{"quizQuestionId":1686,"answers":[{"answerId":6317,"state":false},{"answerId":6318,"state":false},{"answerId":6316,"state":false},{"answerId":6315,"state":true}]},{"quizQuestionId":1679,"answers":[{"answerId":6290,"state":false},{"answerId":6289,"state":false},{"answerId":6287,"state":true},{"answerId":6288,"state":false}]},{"quizQuestionId":1680,"answers":[{"answerId":6292,"state":false},{"answerId":6293,"state":false},{"answerId":6291,"state":true},{"answerId":6294,"state":false}]},{"quizQuestionId":1681,"answers":[{"answerId":6296,"state":false},{"answerId":6298,"state":false},{"answerId":6295,"state":true},{"answerId":6297,"state":false}]},{"quizQuestionId":1682,"answers":[{"answerId":6302,"state":false},{"answerId":6301,"state":false},{"answerId":6300,"state":false},{"answerId":6299,"state":true}]}]}'
+
+
+  this is 80% answers
+
+
+  {
+    "quizId": 383,
+    "staffId": 232002,
+    "userId": 243118,
+    "correctAnswerResult": 80.0,
+    "wrongAnswerResult": null,
+    "attempt": 1,
+    "percentOfQuizCorrectAnswer": 80.0,
+    "finishedDate": "2026-04-17T10:28:01.2047765Z",
+    "passTestStatus": 0
+}
+
+
+
+
+this questions
+[
+    {
+        "id": 422,
+        "quizId": 383,
+        "levelQuestionName": null,
+        "numberOfQuizLevel": 10,
+        "quizQuestionCategories": [
+            {
+                "id": 626,
+                "quizLevelQuestionId": 422,
+                "spQuizQuestionCategoryId": 2,
+                "numberOfQuizQuestion": 10,
+                "quizQuestions": [
+                    {
+                        "id": 1671,
+                        "quizQuestionCategoryId": 626,
+                        "quizQuestionText": "Sovuq mijozlar bilan ishlashning samarali usuli qanday?",
+                        "imageFileId": null,
+                        "isMultiple": false,
+                        "quizQuestionAnswers": [
+                            {
+                                "id": 6256,
+                                "quizQuestionId": 1671,
+                                "answerText": " Faqat reklama qilish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6257,
+                                "quizQuestionId": 1671,
+                                "answerText": " Do‘stlar orqali mijoz topish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6255,
+                                "quizQuestionId": 1671,
+                                "answerText": " Instagram sahifalarida brendlarni analiz qilish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6258,
+                                "quizQuestionId": 1671,
+                                "answerText": " Telefon orqali murojaat qilish",
+                                "isRight": false,
+                                "imageFileId": null
+                            }
+                        ]
+                    },
+                    {
+                        "id": 1674,
+                        "quizQuestionCategoryId": 626,
+                        "quizQuestionText": "SMM manajer sifatida ishlashning asosiy afzalliklari qanday?",
+                        "imageFileId": null,
+                        "isMultiple": false,
+                        "quizQuestionAnswers": [
+                            {
+                                "id": 6270,
+                                "quizQuestionId": 1674,
+                                "answerText": " Faqat reklama qilish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6267,
+                                "quizQuestionId": 1674,
+                                "answerText": " Jamoada ishlash va oson ish topish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6268,
+                                "quizQuestionId": 1674,
+                                "answerText": " Tanishlardan mijoz topish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6269,
+                                "quizQuestionId": 1674,
+                                "answerText": " O‘z-o‘zini ishga joylashish",
+                                "isRight": false,
+                                "imageFileId": null
+                            }
+                        ]
+                    },
+                    {
+                        "id": 1673,
+                        "quizQuestionCategoryId": 626,
+                        "quizQuestionText": "SMM mutaxassisi sifatida ishlashda asosiy afzallik nima?",
+                        "imageFileId": null,
+                        "isMultiple": false,
+                        "quizQuestionAnswers": [
+                            {
+                                "id": 6264,
+                                "quizQuestionId": 1673,
+                                "answerText": " Do‘stlar orqali mijoz topish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6263,
+                                "quizQuestionId": 1673,
+                                "answerText": " Mustaqil ishlash imkoniyati",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6266,
+                                "quizQuestionId": 1673,
+                                "answerText": " Kompaniyalarda ishlash imkoniyati",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6265,
+                                "quizQuestionId": 1673,
+                                "answerText": " Yirik kompaniyalar bilan ishlash",
+                                "isRight": false,
+                                "imageFileId": null
+                            }
+                        ]
+                    },
+                    {
+                        "id": 1675,
+                        "quizQuestionCategoryId": 626,
+                        "quizQuestionText": "Frilanser sifatida ishlashda qanday marketing usullari samarali bo‘ladi?",
+                        "imageFileId": null,
+                        "isMultiple": false,
+                        "quizQuestionAnswers": [
+                            {
+                                "id": 6271,
+                                "quizQuestionId": 1675,
+                                "answerText": " Sarafan Marketing",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6272,
+                                "quizQuestionId": 1675,
+                                "answerText": " Faqat reklama qilish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6273,
+                                "quizQuestionId": 1675,
+                                "answerText": " Yangi mahsulotlar yaratish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6274,
+                                "quizQuestionId": 1675,
+                                "answerText": " Facebook va Instagramda reklama",
+                                "isRight": false,
+                                "imageFileId": null
+                            }
+                        ]
+                    },
+                    {
+                        "id": 1676,
+                        "quizQuestionCategoryId": 626,
+                        "quizQuestionText": "Frilanser sifatida ishlashda qanday qilib o‘z portfelini kengaytirish mumkin?",
+                        "imageFileId": null,
+                        "isMultiple": false,
+                        "quizQuestionAnswers": [
+                            {
+                                "id": 6277,
+                                "quizQuestionId": 1676,
+                                "answerText": " Yangi xizmatlar taqdim etish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6276,
+                                "quizQuestionId": 1676,
+                                "answerText": " Ko‘p reklama qilish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6275,
+                                "quizQuestionId": 1676,
+                                "answerText": " Mijozlardan ijobiy fikrlar olish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6278,
+                                "quizQuestionId": 1676,
+                                "answerText": "Do‘stlar orqali ishlash",
+                                "isRight": false,
+                                "imageFileId": null
+                            }
+                        ]
+                    },
+                    {
+                        "id": 1686,
+                        "quizQuestionCategoryId": 626,
+                        "quizQuestionText": "SMM mutaxassisi sifatida ishlashda birinchi navbatda nima talab qilinadi?",
+                        "imageFileId": null,
+                        "isMultiple": false,
+                        "quizQuestionAnswers": [
+                            {
+                                "id": 6317,
+                                "quizQuestionId": 1686,
+                                "answerText": " Yaxshi reklama qilish.",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6318,
+                                "quizQuestionId": 1686,
+                                "answerText": " Ko‘p mijozlar bilan ishlash.",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6316,
+                                "quizQuestionId": 1686,
+                                "answerText": " Til bilish.",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6315,
+                                "quizQuestionId": 1686,
+                                "answerText": " Portfelga ega bo‘lish.",
+                                "isRight": false,
+                                "imageFileId": null
+                            }
+                        ]
+                    },
+                    {
+                        "id": 1679,
+                        "quizQuestionCategoryId": 626,
+                        "quizQuestionText": " SMM manajer sifatida ish topishda qanday qadamlar muhim?",
+                        "imageFileId": null,
+                        "isMultiple": false,
+                        "quizQuestionAnswers": [
+                            {
+                                "id": 6290,
+                                "quizQuestionId": 1679,
+                                "answerText": " Tanishlardan mijoz topish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6289,
+                                "quizQuestionId": 1679,
+                                "answerText": " Faqat reklama qilish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6287,
+                                "quizQuestionId": 1679,
+                                "answerText": " Portfel yaratish va ishni boshlash",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6288,
+                                "quizQuestionId": 1679,
+                                "answerText": " Sarafan Marketingni qo‘llash",
+                                "isRight": false,
+                                "imageFileId": null
+                            }
+                        ]
+                    },
+                    {
+                        "id": 1680,
+                        "quizQuestionCategoryId": 626,
+                        "quizQuestionText": "Frilanserlar qanday qilib xalqaro ish topishlari mumkin?",
+                        "imageFileId": null,
+                        "isMultiple": false,
+                        "quizQuestionAnswers": [
+                            {
+                                "id": 6292,
+                                "quizQuestionId": 1680,
+                                "answerText": " Yangi xizmatlar taqdim etish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6293,
+                                "quizQuestionId": 1680,
+                                "answerText": " Tanishlardan mijoz topish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6291,
+                                "quizQuestionId": 1680,
+                                "answerText": " Til bilish orqali chet el platformalaridan foydalanish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6294,
+                                "quizQuestionId": 1680,
+                                "answerText": " Facebookda reklama qilish",
+                                "isRight": false,
+                                "imageFileId": null
+                            }
+                        ]
+                    },
+                    {
+                        "id": 1681,
+                        "quizQuestionCategoryId": 626,
+                        "quizQuestionText": "Sovuq mijozlar bilan ishlashda qanday usul samarali bo‘ladi?",
+                        "imageFileId": null,
+                        "isMultiple": false,
+                        "quizQuestionAnswers": [
+                            {
+                                "id": 6296,
+                                "quizQuestionId": 1681,
+                                "answerText": " Yangi mahsulotlarni taqdim etish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6298,
+                                "quizQuestionId": 1681,
+                                "answerText": " Boshqa sohalar bilan ishlash",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6295,
+                                "quizQuestionId": 1681,
+                                "answerText": " Brendlarni Instagramda tahlil qilish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6297,
+                                "quizQuestionId": 1681,
+                                "answerText": " Facebook reklamalari",
+                                "isRight": false,
+                                "imageFileId": null
+                            }
+                        ]
+                    },
+                    {
+                        "id": 1682,
+                        "quizQuestionCategoryId": 626,
+                        "quizQuestionText": "Portfolio yaratishda mijozlar fikr-mulohazalarini qanday qo‘llash kerak?",
+                        "imageFileId": null,
+                        "isMultiple": false,
+                        "quizQuestionAnswers": [
+                            {
+                                "id": 6302,
+                                "quizQuestionId": 1682,
+                                "answerText": " Mijozlarning shaxsiy ma’lumotlarini kiritish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6301,
+                                "quizQuestionId": 1682,
+                                "answerText": " Mijozlarning telefon raqamlarini joylashtirish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6300,
+                                "quizQuestionId": 1682,
+                                "answerText": " Faqat reytinglarni ko‘rsatish",
+                                "isRight": false,
+                                "imageFileId": null
+                            },
+                            {
+                                "id": 6299,
+                                "quizQuestionId": 1682,
+                                "answerText": " Skrinshot qilib portfelyoga yuklash",
+                                "isRight": false,
+                                "imageFileId": null
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+]
+

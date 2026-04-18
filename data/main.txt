@@ -1,0 +1,2220 @@
+fetch("https://api.5tashabbus.uz/Account/GetAthleteInfoForRegistration?DocumentSeries=I-FR&DocumentNumber=1234568&DateOfBirth=31.12.2000&identityDocumentId=1&lang=uz_latn&initiativTypeId=1&captchaText=FDFS", {
+  "headers": {
+    "accept": "*/*",
+    "accept-language": "en,en-US;q=0.9,ru;q=0.8,uz;q=0.7",
+    "priority": "u=1, i",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-site"
+  },
+  "referrer": "https://5tashabbus.uz/",
+  "body": null,
+  "method": "OPTIONS",
+  "mode": "cors",
+  "credentials": "omit"
+});
+
+
+
+{
+    "success": true,
+    "result": {
+        "id": 0,
+        "detail": null,
+        "oblastid": null,
+        "oblastname": null,
+        "regionid": null,
+        "regionname": null,
+        "mfyid": null,
+        "mfyname": null,
+        "regionsectorid": null,
+        "regionsectorname": null,
+        "youthleaderpersonid": null,
+        "familyname": "АБДУЖАББОРОВ",
+        "firstname": "ДИЛЁРБЕК",
+        "lastname": "АБДУҚАҲҲОР ЎҒЛИ",
+        "shortname": null,
+        "fullname": null,
+        "dateofbirth": "31.12.2000",
+        "genderid": 1,
+        "gendername": "erkak",
+        "identitydocumentid": 0,
+        "identitydocumentname": null,
+        "documentseries": "I-FR",
+        "documentnumber": "1234568",
+        "pinfl": "1234678901234",
+        "initiativtypeid": 1,
+        "healthtypeid": 1,
+        "CanSave": true,
+        "EduSchoolInfo": {
+            "id": 0,
+            "ownerid": 0,
+            "oblastid": 0,
+            "oblastname": null,
+            "regionid": 0,
+            "regionname": null,
+            "organizationid": 0,
+            "organizationname": null,
+            "schoolgradeid": 0,
+            "schoolgradename": null
+        },
+        "OrgProfEduInfo": {
+            "id": 0,
+            "ownerid": 0,
+            "oblastid": 0,
+            "oblastname": null,
+            "regionid": 0,
+            "regionname": null,
+            "organizationid": 0,
+            "organizationname": null
+        },
+        "OrgHighEduInfo": {
+            "id": 0,
+            "ownerid": 0,
+            "oblastid": 0,
+            "oblastname": null,
+            "regionid": 0,
+            "regionname": null,
+            "organizationid": 0,
+            "organizationname": null,
+            "hemisid": 0,
+            "facultycode": null,
+            "facultyname": null,
+            "specialitycode": null,
+            "specialityname": null,
+            "coursecode": null,
+            "coursename": null
+        },
+        "WorkTable": [],
+        "photo": {
+            "id": 0,
+            "ownerid": 0,
+            "attachmentfileid": null,
+            "attachmentfilename": null,
+            "attachmentfiletype": null,
+            "Status": 0
+        },
+        "CitizensInfoTables": [
+            {
+                "id": 0,
+                "ownerid": 0,
+                "datefrom": "25.12.1983",
+                "datetill": null,
+                "countryid": 211,
+                "countryname": "ЎЗБЕКИСТОН",
+                "oblastid": 13,
+                "oblastname": "Nimadur ВИЛОЯТИ",
+                "regionid": 179,
+                "regionname": "Nimadur tumani",
+                "cadastre": "15:11:02:04:02:0602",
+                "ispermanentaddress": true,
+                "isactiveaddress": true,
+                "mfyid": 21262,
+                "mfyname": "Checkout",
+                "Status": 1,
+                "mfys": [
+                    {
+                        "id": 2262,
+                        "name": "Checkout"
+                    }
+                ]
+            }
+        ]
+    }
+}
+
+
+
+
+ "CitizensInfoTables": [
+            {
+                "id": 0,
+                "ownerid": 0,
+                "datefrom": "05.09.2025",
+                "datetill": null,
+                "countryid": 211,
+                "countryname": "ЎЗБЕКИСТОН",
+                "oblastid": 13,
+                "oblastname": "ФАРҒОНА ВИЛОЯТИ",
+                "regionid": 170,
+                "regionname": "Oltiariq tumani",
+                "ispermanentaddress": true,
+                "isactiveaddress": true,
+              
+            },
+
+
+
+            bu itstudyga 
+            fetch("https://api.itstudy.uz/api/LMS/Staff/UpdateStaffAddress", {
+  "headers": {
+    "accept": "application/json",
+    "accept-language": "uz-Latn-UZ",
+    "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..ZebsEkLxV9X2Ww5tY1NQwLsmD4s94KOZDSFq8wygIoY",
+    "content-type": "application/json",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Google Chrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Linux\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-site"
+  },
+  "referrer": "https://itstudy.uz/",
+  "body": "{\"spDistrictId\":\"1507\",\"spRegionId\":\"15\",\"regionStr\":\"Farg`ona viloyati\",\"districtStr\":\"Oltiariq tumani\",\"workInsitution\":\"ishsiz\",\"workPosition\":\"ishsiz\",\"neighborhoodStr\":\"ishsiz\"}",
+  "method": "PUT",
+  "mode": "cors",
+  "credentials": "include"
+});
+
+
+{
+    "spRegionId": 15,
+    "spDistrictId": 1507,
+    "regionStr": "Farg`ona viloyati",
+    "districtStr": "Oltiariq tumani",
+    "workInsitution": "ishsiz",
+    "workPosition": "ishsiz",
+    "neighborhoodStr": "ishsiz"
+}
+
+
+
+fetch("https://api.itstudy.uz/api/LMS/Staff/UpdateStaffAddress", {
+  "headers": {
+    "accept": "application/json",
+    "accept-language": "uz-Latn-UZ",
+    "authorization": "Bearer ${}",
+    "content-type": "application/json",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"146\", \"Not-A.Brand\";v=\"24\", \"Google Chrome\";v=\"146\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Linux\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-site"
+  },
+  "referrer": "https://itstudy.uz/",
+  "body": "{\"spDistrictId\":\"1504\",\"spRegionId\":\"15\",\"regionStr\":\"Farg`ona viloyati\",\"districtStr\":\"Toshloq tumani\",\"workInsitution\":\"ishsiz\",\"workPosition\":\"ishsiz\",\"neighborhoodStr\":\"ishsiz\"}",
+  "method": "PUT",
+  "mode": "cors",
+  "credentials": "include"
+});
+
+
+{
+    "spRegionId": 15,
+    "spDistrictId": 1504,
+    "regionStr": "Farg`ona viloyati",
+    "districtStr": "Toshloq tumani",
+    "workInsitution": "ishsiz",
+    "workPosition": "ishsiz",
+    "neighborhoodStr": "ishsiz"
+}
+
+
+fetch("https://api.itstudy.uz/api/SelectItem/GetSelectItemsByRoot/Districts/15", {
+  "headers": {
+    "accept": "application/json",
+    "accept-language": "uz-Latn-UZ",
+    "authorization": "Bearer ${accesstoken}",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"146\", \"Not-A.Brand\";v=\"24\", \"Google Chrome\";v=\"146\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Linux\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-site"
+  },
+  "referrer": "https://itstudy.uz/",
+  "body": null,
+  "method": "GET",
+  "credentials": "include"
+});
+
+  "mode": "cors",
+
+
+  [
+    {
+        "label": "Oqqo`rg`on tumani",
+        "value": "112",
+        "dataInt": null,
+        "code": "1106",
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Olmaliq",
+        "value": "173",
+        "dataInt": null,
+        "code": "1118",
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Angren",
+        "value": "174",
+        "dataInt": null,
+        "code": "1116",
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Ohangaron tumani",
+        "value": "191",
+        "dataInt": null,
+        "code": "1110",
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Bekobod",
+        "value": "175",
+        "dataInt": null,
+        "code": "1117",
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Bekobod tumani",
+        "value": "113",
+        "dataInt": null,
+        "code": "1111",
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Bo`stonliq tumani",
+        "value": "114",
+        "dataInt": null,
+        "code": "1112",
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Bo`ka tumani",
+        "value": "115",
+        "dataInt": null,
+        "code": "1113",
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Ohangaron shahar",
+        "value": "209",
+        "dataInt": null,
+        "code": "739001121",
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Zangiota tumani",
+        "value": "117",
+        "dataInt": null,
+        "code": "1102",
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Qibray tumani",
+        "value": "119",
+        "dataInt": null,
+        "code": "1108",
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Qiyichirchiq tumani",
+        "value": "116",
+        "dataInt": null,
+        "code": "1107",
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Нурфшон",
+        "value": "201",
+        "dataInt": null,
+        "code": "5323",
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Parkent tumani",
+        "value": "120",
+        "dataInt": null,
+        "code": "1104",
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Pskent tumani",
+        "value": "121",
+        "dataInt": null,
+        "code": "1103",
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Ташкентский район",
+        "value": "198",
+        "dataInt": null,
+        "code": "1109",
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "O`rtachirchiq tumani",
+        "value": "122",
+        "dataInt": null,
+        "code": "1105",
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Chirchiq",
+        "value": "176",
+        "dataInt": null,
+        "code": "1120",
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Chinoz tumani",
+        "value": "123",
+        "dataInt": null,
+        "code": "1115",r
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Yuqorichirchiq tumani",
+        "value": "118",
+        "dataInt": null,
+        "code": "1114",
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Янгийул",
+        "value": "196",
+        "dataInt": null,
+        "code": "1122",
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Yangiyo`l tumani",
+        "value": "192",
+        "dataInt": null,
+        "code": "1101",
+        "rootCode": "11",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    }
+]
+
+
+
+
+
+
+apidan olib kelsinda keyin web panelda exceldan bittada export qilib olib u backend job bo'lsin client browserda juda katta data bo'lsa outofram bo'ladi oldini olib backendda qilamiz 
+
+
+
+fetch("https://api.itstudy.uz/api/SelectItem/GetSelectItemsByRoot/Districts/15", {
+  "headers": {
+    "accept": "application/json",
+    "accept-language": "uz-Latn-UZ",
+    "authorization": "Bearer ",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Google Chrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Linux\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-site"
+  },
+  "referrer": "https://itstudy.uz/",
+  "body": null,
+  "method": "GET",
+  "mode": "cors",
+  "credentials": "include"
+});
+
+
+
+[
+    {
+        "label": "Oltiariq tumani",
+        "value": "124",
+        "dataInt": null,
+        "code": "1507",
+        "rootCode": "15",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Bog`dod tumani",
+        "value": "126",
+        "dataInt": null,
+        "code": "1508",
+        "rootCode": "15",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Beshariq tumani",
+        "value": "128",
+        "dataInt": null,
+        "code": "1515",
+        "rootCode": "15",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Buvayda tumani",
+        "value": "127",
+        "dataInt": null,
+        "code": "1509",
+        "rootCode": "15",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Dang`ara tumani",
+        "value": "136",
+        "dataInt": null,
+        "code": "1512",
+        "rootCode": "15",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Qo`qon",
+        "value": "178",
+        "dataInt": null,
+        "code": "1519",
+        "rootCode": "15",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Quvasoy",
+        "value": "179",
+        "dataInt": null,
+        "code": "1517",
+        "rootCode": "15",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Quva tumani",
+        "value": "129",
+        "dataInt": null,
+        "code": "1503",
+        "rootCode": "15",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Qo`shtepa tumani",
+        "value": "125",
+        "dataInt": null,
+        "code": "2434",
+        "rootCode": "15",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Marg`ilon",
+        "value": "180",
+        "dataInt": null,
+        "code": "1520",
+        "rootCode": "15",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Rishton tumani",
+        "value": "131",
+        "dataInt": null,
+        "code": "1511",
+        "rootCode": "15",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "So`x tumani",
+        "value": "132",
+        "dataInt": null,
+        "code": "1516",
+        "rootCode": "15",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Toshloq tumani",
+        "value": "133",
+        "dataInt": null,
+        "code": "1504",
+        "rootCode": "15",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "O`zbekiston tumani",
+        "value": "134",
+        "dataInt": null,
+        "code": "1514",
+        "rootCode": "15",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Uchko`prik tumani",
+        "value": "130",
+        "dataInt": null,
+        "code": "1510",
+        "rootCode": "15",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Farg`ona",
+        "value": "177",
+        "dataInt": null,
+        "code": "1521",
+        "rootCode": "15",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Farg`ona tumani",
+        "value": "135",
+        "dataInt": null,
+        "code": "1502",
+        "rootCode": "15",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Furqat tumani",
+        "value": "137",
+        "dataInt": null,
+        "code": "1513",
+        "rootCode": "15",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    },
+    {
+        "label": "Yozyovon tumani",
+        "value": "138",
+        "dataInt": null,
+        "code": "1506",
+        "rootCode": "15",
+        "dataStr": null,
+        "dataStr2": null,
+        "dateTime": null,
+        "comment": null,
+        "booleanProperty": null,
+        "orgId": null
+    }
+]
+
+
+
+
+"fetch("https://api.itstudy.uz/api/LMS/Staff/StaffCheckAddress", {
+  "headers": {
+    "accept": "application/json",
+    "accept-language": "uz-Latn-UZ",
+    "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.token.3rB98ZqQ7Zr8UI3vsI9AIfFYIjPTEGhGcEfkPInA1bE",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Google Chrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Linux\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-site"
+  },
+  "referrer": "https://itstudy.uz/",
+  "body": null,
+  "method": "GET",
+  "mode": "cors",
+  "credentials": "include"
+});
+
+
+if(reponse)
+response == false
+
+set qilish kerak
+
+fetch("https://api.itstudy.uz/api/LMS/Staff/UpdateStaffAddress", {
+  "headers": {
+    "accept": "application/json",
+    "accept-language": "uz-Latn-UZ",
+    "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.token.3rB98ZqQ7Zr8UI3vsI9AIfFYIjPTEGhGcEfkPInA1bE",
+    "content-type": "application/json",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Google Chrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Linux\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-site"
+  },
+  "referrer": "https://itstudy.uz/",
+  "body": "{\"spDistrictId\":\"1216\",\"spRegionId\":\"12\",\"regionStr\":\"token viloyati\",\"districtStr\":\"Stoken tumani\",\"workInsitution\":\"ishsiz\",\"workPosition\":\"ishsiz\",\"neighborhoodStr\":\"ishsiz\"}",
+  "method": "PUT",
+  "mode": "cors",
+  "credentials": "include"
+});
+
+response 
+{
+    "spRegionId": 12,
+    "spDistrictId": 1216,
+    "regionStr": "token viloyati",
+    "districtStr": "Stoken tumani",
+    "workInsitution": "ishsiz",
+    "workPosition": "ishsiz",
+    "neighborhoodStr": "ishsiz"
+}
+
+
+"
+
+
+
+fetch("https://api.itstudy.uz/api/LMS/QuizResult/CheckQuizAndSaveResult?courseId=2252", {
+  "headers": {
+    "accept": "application/json",
+    "accept-language": "uz-Latn-UZ",
+    "authorization": "Bearer ${accesstoken}",
+    "content-type": "application/json",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"146\", \"Not-A.Brand\";v=\"24\", \"Google Chrome\";v=\"146\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Linux\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-site"
+  },
+  "referrer": "https://itstudy.uz/",
+  "body": "{\"quizId\":306,\"usedTimeForQuizz\":6,\"quizQuestions\":[{\"quizQuestionId\":1658,\"answers\":[{\"answerId\":6204,\"state\":false},{\"answerId\":6203,\"state\":false},{\"answerId\":6205,\"state\":true},{\"answerId\":6206,\"state\":false}]},{\"quizQuestionId\":1661,\"answers\":[{\"answerId\":6216,\"state\":false},{\"answerId\":6215,\"state\":true},{\"answerId\":6217,\"state\":false},{\"answerId\":6218,\"state\":false}]},{\"quizQuestionId\":1650,\"answers\":[{\"answerId\":6174,\"state\":false},{\"answerId\":6172,\"state\":true},{\"answerId\":6171,\"state\":false},{\"answerId\":6173,\"state\":false}]},{\"quizQuestionId\":1651,\"answers\":[{\"answerId\":6176,\"state\":false},{\"answerId\":6175,\"state\":false},{\"answerId\":6178,\"state\":true},{\"answerId\":6177,\"state\":false}]},{\"quizQuestionId\":1664,\"answers\":[{\"answerId\":6227,\"state\":true},{\"answerId\":6228,\"state\":false},{\"answerId\":6229,\"state\":false},{\"answerId\":6230,\"state\":false}]},{\"quizQuestionId\":1660,\"answers\":[{\"answerId\":6213,\"state\":true},{\"answerId\":6214,\"state\":false},{\"answerId\":6211,\"state\":false},{\"answerId\":6212,\"state\":false}]},{\"quizQuestionId\":1667,\"answers\":[{\"answerId\":6241,\"state\":false},{\"answerId\":6240,\"state\":true},{\"answerId\":6242,\"state\":false},{\"answerId\":6239,\"state\":false}]},{\"quizQuestionId\":1657,\"answers\":[{\"answerId\":6200,\"state\":false},{\"answerId\":6202,\"state\":false},{\"answerId\":6199,\"state\":true},{\"answerId\":6201,\"state\":false}]},{\"quizQuestionId\":1654,\"answers\":[{\"answerId\":6190,\"state\":false},{\"answerId\":6188,\"state\":false},{\"answerId\":6187,\"state\":false},{\"answerId\":6189,\"state\":true}]},{\"quizQuestionId\":1666,\"answers\":[{\"answerId\":6236,\"state\":false},{\"answerId\":6238,\"state\":false},{\"answerId\":6235,\"state\":false},{\"answerId\":6237,\"state\":true}]},{\"quizQuestionId\":1656,\"answers\":[{\"answerId\":6196,\"state\":false},{\"answerId\":6197,\"state\":false},{\"answerId\":6195,\"state\":true},{\"answerId\":6198,\"state\":false}]},{\"quizQuestionId\":1648,\"answers\":[{\"answerId\":6166,\"state\":false},{\"answerId\":6164,\"state\":true},{\"answerId\":6163,\"state\":false},{\"answerId\":6165,\"state\":false}]},{\"quizQuestionId\":1662,\"answers\":[{\"answerId\":6219,\"state\":false},{\"answerId\":6221,\"state\":true},{\"answerId\":6222,\"state\":false},{\"answerId\":6220,\"state\":false}]},{\"quizQuestionId\":1655,\"answers\":[{\"answerId\":6191,\"state\":true},{\"answerId\":6194,\"state\":false},{\"answerId\":6192,\"state\":false},{\"answerId\":6193,\"state\":false}]},{\"quizQuestionId\":1663,\"answers\":[{\"answerId\":6223,\"state\":true},{\"answerId\":6226,\"state\":false},{\"answerId\":6224,\"state\":false},{\"answerId\":6225,\"state\":false}]},{\"quizQuestionId\":1659,\"answers\":[{\"answerId\":6209,\"state\":false},{\"answerId\":6207,\"state\":false},{\"answerId\":6208,\"state\":true},{\"answerId\":6210,\"state\":false}]},{\"quizQuestionId\":1649,\"answers\":[{\"answerId\":6168,\"state\":true},{\"answerId\":6169,\"state\":false},{\"answerId\":6170,\"state\":false},{\"answerId\":6167,\"state\":false}]},{\"quizQuestionId\":1652,\"answers\":[{\"answerId\":6180,\"state\":false},{\"answerId\":6179,\"state\":false},{\"answerId\":6182,\"state\":false},{\"answerId\":6181,\"state\":true}]},{\"quizQuestionId\":1665,\"answers\":[{\"answerId\":6232,\"state\":false},{\"answerId\":6231,\"state\":false},{\"answerId\":6233,\"state\":true},{\"answerId\":6234,\"state\":false}]},{\"quizQuestionId\":1653,\"answers\":[{\"answerId\":6185,\"state\":true},{\"answerId\":6184,\"state\":false},{\"answerId\":6183,\"state\":false},{\"answerId\":6186,\"state\":false}]}]}",
+  "method": "POST",
+  "mode": "cors",
+  "credentials": "include"
+});
+
+
+
+
+
+fetch("https://api.itstudy.uz/api/LMS/CourseProgress/StartCourse?courseId=2252", {
+"headers": {
+"accept": "application/json",
+"accept-language": "uz-Latn-UZ",
+"authorization": "Bearer TOKEn",
+"priority": "u=1, i",
+"sec-ch-ua": "\"Chromium\";v=\"146\", \"Not-A.Brand\";v=\"24\", \"Google Chrome\";v=\"146\"",
+"sec-ch-ua-mobile": "?0",
+"sec-ch-ua-platform": "\"Linux\"",
+"sec-fetch-dest": "empty",
+"sec-fetch-mode": "cors",
+"sec-fetch-site": "same-site"
+},
+"referrer": "https://itstudy.uz/",
+"body": null,
+"method": "POST",
+"mode": "cors",
+"credentials": "include"
+});
+
+fetch("https://api.itstudy.uz/api/LMS/QuizLevelQuestion/GetAllQuestionsByQuizId?quizId=306", {
+"headers": {
+"accept": "application/json",
+"accept-language": "uz-Latn-UZ",
+"authorization": "Bearer TOKEn",
+"priority": "u=1, i",
+"sec-ch-ua": "\"Chromium\";v=\"146\", \"Not-A.Brand\";v=\"24\", \"Google Chrome\";v=\"146\"",
+"sec-ch-ua-mobile": "?0",
+"sec-ch-ua-platform": "\"Linux\"",
+"sec-fetch-dest": "empty",
+"sec-fetch-mode": "cors",
+"sec-fetch-site": "same-site"
+},
+"referrer": "https://itstudy.uz/",
+"body": null,
+"method": "GET",
+"mode": "cors",
+"credentials": "include"
+});
+
+[
+{
+"id": 345,
+"quizId": 306,
+"levelQuestionName": null,
+"numberOfQuizLevel": 20,
+"quizQuestionCategories": [
+{
+"id": 549,
+"quizLevelQuestionId": 345,
+"spQuizQuestionCategoryId": 2,
+"numberOfQuizQuestion": 20,
+"quizQuestions": [
+{
+"id": 1653,
+"quizQuestionCategoryId": 549,
+"quizQuestionText": "Which sentence is in Past Simple?",
+"imageFileId": null,
+"isMultiple": false,
+"quizQuestionAnswers": [
+{
+"id": 6184,
+"quizQuestionId": 1653,
+"answerText": "B) They will go to the park.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6185,
+"quizQuestionId": 1653,
+"answerText": "C) He watched a movie yesterday. ",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6186,
+"quizQuestionId": 1653,
+"answerText": "D) I am drinking coffee.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6183,
+"quizQuestionId": 1653,
+"answerText": "A) She is reading a book now.",
+"isRight": false,
+"imageFileId": null
+}
+]
+},
+{
+"id": 1651,
+"quizQuestionCategoryId": 549,
+"quizQuestionText": "Choose the correct negative sentence in Present Simple:",
+"imageFileId": null,
+"isMultiple": false,
+"quizQuestionAnswers": [
+{
+"id": 6176,
+"quizQuestionId": 1651,
+"answerText": "B) She doesn't goes to school.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6177,
+"quizQuestionId": 1651,
+"answerText": "C) They doesn’t play football.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6175,
+"quizQuestionId": 1651,
+"answerText": "A) He don't like coffee.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6178,
+"quizQuestionId": 1651,
+"answerText": "D) I don’t like pizza. ",
+"isRight": false,
+"imageFileId": null
+}
+]
+},
+{
+"id": 1650,
+"quizQuestionCategoryId": 549,
+"quizQuestionText": "Which sentence is in Present Simple?",
+"imageFileId": null,
+"isMultiple": false,
+"quizQuestionAnswers": [
+{
+"id": 6172,
+"quizQuestionId": 1650,
+"answerText": "B) They play football every Saturday. ",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6171,
+"quizQuestionId": 1650,
+"answerText": "A) She is cooking now.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6173,
+"quizQuestionId": 1650,
+"answerText": "C) I am sleeping at the moment.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6174,
+"quizQuestionId": 1650,
+"answerText": "D) We are going to the park now.",
+"isRight": false,
+"imageFileId": null
+}
+]
+},
+{
+"id": 1655,
+"quizQuestionCategoryId": 549,
+"quizQuestionText": "Which sentence is in Past Continuous?",
+"imageFileId": null,
+"isMultiple": false,
+"quizQuestionAnswers": [
+{
+"id": 6191,
+"quizQuestionId": 1655,
+"answerText": "A) I was watching TV when you called. ",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6194,
+"quizQuestionId": 1655,
+"answerText": "D) He watch TV yesterday.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6192,
+"quizQuestionId": 1655,
+"answerText": "B) They watch TV every day.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6193,
+"quizQuestionId": 1655,
+"answerText": "C) She watches TV now.",
+"isRight": false,
+"imageFileId": null
+}
+]
+},
+{
+"id": 1656,
+"quizQuestionCategoryId": 549,
+"quizQuestionText": "Choose the correct sentence:",
+"imageFileId": null,
+"isMultiple": false,
+"quizQuestionAnswers": [
+{
+"id": 6198,
+"quizQuestionId": 1656,
+"answerText": "D) She become a doctor next year.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6195,
+"quizQuestionId": 1656,
+"answerText": "A) He seems to be tired. ",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6197,
+"quizQuestionId": 1656,
+"answerText": "C) He gets look older every year.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6196,
+"quizQuestionId": 1656,
+"answerText": "B) She appears be happy.",
+"isRight": false,
+"imageFileId": null
+}
+]
+},
+{
+"id": 1662,
+"quizQuestionCategoryId": 549,
+"quizQuestionText": "Which sentence is correct?",
+"imageFileId": null,
+"isMultiple": false,
+"quizQuestionAnswers": [
+{
+"id": 6221,
+"quizQuestionId": 1662,
+"answerText": "C) All of my friends are here. ✅",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6220,
+"quizQuestionId": 1662,
+"answerText": "B) All student passed the exam.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6222,
+"quizQuestionId": 1662,
+"answerText": "D) Every of them is happy.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6219,
+"quizQuestionId": 1662,
+"answerText": "A) Every my friends like football.",
+"isRight": false,
+"imageFileId": null
+}
+]
+},
+{
+"id": 1663,
+"quizQuestionCategoryId": 549,
+"quizQuestionText": "Choose the correct sentence with a modal verb:",
+"imageFileId": null,
+"isMultiple": false,
+"quizQuestionAnswers": [
+{
+"id": 6225,
+"quizQuestionId": 1663,
+"answerText": "C) He is can swim very well.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6224,
+"quizQuestionId": 1663,
+"answerText": "B) He cans swim very well.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6226,
+"quizQuestionId": 1663,
+"answerText": "D) He will can swim very well.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6223,
+"quizQuestionId": 1663,
+"answerText": "A) He can swim very well. ",
+"isRight": false,
+"imageFileId": null
+}
+]
+},
+{
+"id": 1659,
+"quizQuestionCategoryId": 549,
+"quizQuestionText": "Which sentence is in Passive Voice?",
+"imageFileId": null,
+"isMultiple": false,
+"quizQuestionAnswers": [
+{
+"id": 6209,
+"quizQuestionId": 1659,
+"answerText": "C) They are writing a letter.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6207,
+"quizQuestionId": 1659,
+"answerText": "A) She wrote a letter.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6210,
+"quizQuestionId": 1659,
+"answerText": "D) She writes letters every day.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6208,
+"quizQuestionId": 1659,
+"answerText": "B) The letter was written by her. ",
+"isRight": false,
+"imageFileId": null
+}
+]
+},
+{
+"id": 1664,
+"quizQuestionCategoryId": 549,
+"quizQuestionText": "Which sentence correctly uses \"have to\"?",
+"imageFileId": null,
+"isMultiple": false,
+"quizQuestionAnswers": [
+{
+"id": 6227,
+"quizQuestionId": 1664,
+"answerText": "A) I have to go to work early. ",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6228,
+"quizQuestionId": 1664,
+"answerText": "B) I has to go to work early.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6229,
+"quizQuestionId": 1664,
+"answerText": "C) I have go to work early.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6230,
+"quizQuestionId": 1664,
+"answerText": "D) I have going to work early.",
+"isRight": false,
+"imageFileId": null
+}
+]
+},
+{
+"id": 1666,
+"quizQuestionCategoryId": 549,
+"quizQuestionText": "Choose the correct sentence:",
+"imageFileId": null,
+"isMultiple": false,
+"quizQuestionAnswers": [
+{
+"id": 6238,
+"quizQuestionId": 1666,
+"answerText": "D) There is many books in the bag.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6235,
+"quizQuestionId": 1666,
+"answerText": "A) There is two apples on the table.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6237,
+"quizQuestionId": 1666,
+"answerText": "C) There are two apples on the table. ",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6236,
+"quizQuestionId": 1666,
+"answerText": "B) There are an apple on the table.",
+"isRight": false,
+"imageFileId": null
+}
+]
+},
+{
+"id": 1658,
+"quizQuestionCategoryId": 549,
+"quizQuestionText": "Choose the correct sentence using the right tense:",
+"imageFileId": null,
+"isMultiple": false,
+"quizQuestionAnswers": [
+{
+"id": 6204,
+"quizQuestionId": 1658,
+"answerText": "B) She has gone to Paris last year.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6206,
+"quizQuestionId": 1658,
+"answerText": "D) I have visited London in 2019.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6203,
+"quizQuestionId": 1658,
+"answerText": "A) I have seen him yesterday.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6205,
+"quizQuestionId": 1658,
+"answerText": "C) He went to the cinema last night. ",
+"isRight": false,
+"imageFileId": null
+}
+]
+},
+{
+"id": 1667,
+"quizQuestionCategoryId": 549,
+"quizQuestionText": "Which sentence is correct?",
+"imageFileId": null,
+"isMultiple": false,
+"quizQuestionAnswers": [
+{
+"id": 6240,
+"quizQuestionId": 1667,
+"answerText": "B) He drives carefully. ",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6242,
+"quizQuestionId": 1667,
+"answerText": "D) The train arrived lately.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6241,
+"quizQuestionId": 1667,
+"answerText": "C) They work hardly every day.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6239,
+"quizQuestionId": 1667,
+"answerText": "A) She sings beautiful.",
+"isRight": false,
+"imageFileId": null
+}
+]
+},
+{
+"id": 1661,
+"quizQuestionCategoryId": 549,
+"quizQuestionText": "Choose the correct sentence with \"used to\":",
+"imageFileId": null,
+"isMultiple": false,
+"quizQuestionAnswers": [
+{
+"id": 6216,
+"quizQuestionId": 1661,
+"answerText": "B) I use to playing football.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6215,
+"quizQuestionId": 1661,
+"answerText": "A) I used to go to school every day. ",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6218,
+"quizQuestionId": 1661,
+"answerText": "D) She used go to the park.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6217,
+"quizQuestionId": 1661,
+"answerText": "C) He use to watch TV.",
+"isRight": false,
+"imageFileId": null
+}
+]
+},
+{
+"id": 1660,
+"quizQuestionCategoryId": 549,
+"quizQuestionText": "Choose the correct sentence:",
+"imageFileId": null,
+"isMultiple": false,
+"quizQuestionAnswers": [
+{
+"id": 6213,
+"quizQuestionId": 1660,
+"answerText": "C) We have a few minutes before the movie starts. ",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6212,
+"quizQuestionId": 1660,
+"answerText": "B) There is a little oranges in the basket.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6211,
+"quizQuestionId": 1660,
+"answerText": "A) I have a few sugar in my tea.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6214,
+"quizQuestionId": 1660,
+"answerText": "D) She drank a few water.",
+"isRight": false,
+"imageFileId": null
+}
+]
+},
+{
+"id": 1648,
+"quizQuestionCategoryId": 549,
+"quizQuestionText": "Choose the correct sentence:",
+"imageFileId": null,
+"isMultiple": false,
+"quizQuestionAnswers": [
+{
+"id": 6165,
+"quizQuestionId": 1648,
+"answerText": "C) They be students.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6166,
+"quizQuestionId": 1648,
+"answerText": "D) I are happy.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6163,
+"quizQuestionId": 1648,
+"answerText": "A) She am a doctor.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6164,
+"quizQuestionId": 1648,
+"answerText": "B) He is a teacher. ",
+"isRight": false,
+"imageFileId": null
+}
+]
+},
+{
+"id": 1665,
+"quizQuestionCategoryId": 549,
+"quizQuestionText": "Which sentence is correct?",
+"imageFileId": null,
+"isMultiple": false,
+"quizQuestionAnswers": [
+{
+"id": 6233,
+"quizQuestionId": 1665,
+"answerText": "C) You can have coffee or tea. ",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6232,
+"quizQuestionId": 1665,
+"answerText": "B) He didn’t study, but he failed the test.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6231,
+"quizQuestionId": 1665,
+"answerText": "A) I was late so there was a lot of traffic.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6234,
+"quizQuestionId": 1665,
+"answerText": "D) She was tired because she slept early.",
+"isRight": false,
+"imageFileId": null
+}
+]
+},
+{
+"id": 1657,
+"quizQuestionCategoryId": 549,
+"quizQuestionText": "Choose the correct sentence:",
+"imageFileId": null,
+"isMultiple": false,
+"quizQuestionAnswers": [
+{
+"id": 6202,
+"quizQuestionId": 1657,
+"answerText": "D) I was living here since 5 years.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6200,
+"quizQuestionId": 1657,
+"answerText": "B) I have lived here ago 5 years.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6201,
+"quizQuestionId": 1657,
+"answerText": "C) I live here for 5 years.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6199,
+"quizQuestionId": 1657,
+"answerText": "A) I have lived here since 2010. ",
+"isRight": false,
+"imageFileId": null
+}
+]
+},
+{
+"id": 1654,
+"quizQuestionCategoryId": 549,
+"quizQuestionText": "Choose the correct negative sentence in Past Simple:",
+"imageFileId": null,
+"isMultiple": false,
+"quizQuestionAnswers": [
+{
+"id": 6190,
+"quizQuestionId": 1654,
+"answerText": "D) I don't saw him.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6187,
+"quizQuestionId": 1654,
+"answerText": "A) She didn't went to school.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6189,
+"quizQuestionId": 1654,
+"answerText": "C) He didn't go to the party. ",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6188,
+"quizQuestionId": 1654,
+"answerText": "B) They doesn’t play football yesterday.",
+"isRight": false,
+"imageFileId": null
+}
+]
+},
+{
+"id": 1649,
+"quizQuestionCategoryId": 549,
+"quizQuestionText": "Which sentence is in Present Continuous?",
+"imageFileId": null,
+"isMultiple": false,
+"quizQuestionAnswers": [
+{
+"id": 6170,
+"quizQuestionId": 1649,
+"answerText": "D) I eats dinner.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6167,
+"quizQuestionId": 1649,
+"answerText": "A) She read a book now.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6168,
+"quizQuestionId": 1649,
+"answerText": "B) They are watching TV. ",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6169,
+"quizQuestionId": 1649,
+"answerText": "C) He go to school every day.",
+"isRight": false,
+"imageFileId": null
+}
+]
+},
+{
+"id": 1652,
+"quizQuestionCategoryId": 549,
+"quizQuestionText": "Choose the sentence that uses both Present Simple and Present Continuous:",
+"imageFileId": null,
+"isMultiple": false,
+"quizQuestionAnswers": [
+{
+"id": 6181,
+"quizQuestionId": 1652,
+"answerText": "C) I usually walk to school, but today I am taking the bus. ",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6182,
+"quizQuestionId": 1652,
+"answerText": "D) They are watching TV every evening.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6179,
+"quizQuestionId": 1652,
+"answerText": "A) I always drink coffee in the morning.",
+"isRight": false,
+"imageFileId": null
+},
+{
+"id": 6180,
+"quizQuestionId": 1652,
+"answerText": "B) She is playing tennis now.",
+"isRight": false,
+"imageFileId": null
+}
+]
+}
+]
+}
+]
+}
+]
+
+fetch("https://api.itstudy.uz/api/LMS/QuizResult/CheckQuizAndSaveResult?courseId=2252", {
+"headers": {
+"accept": "application/json",
+"accept-language": "uz-Latn-UZ",
+"authorization": "Bearer TOKEn",
+"content-type": "application/json",
+"priority": "u=1, i",
+"sec-ch-ua": "\"Chromium\";v=\"146\", \"Not-A.Brand\";v=\"24\", \"Google Chrome\";v=\"146\"",
+"sec-ch-ua-mobile": "?0",
+"sec-ch-ua-platform": "\"Linux\"",
+"sec-fetch-dest": "empty",
+"sec-fetch-mode": "cors",
+"sec-fetch-site": "same-site"
+},
+"referrer": "https://itstudy.uz/",
+"body": "{\"quizId\":306,\"usedTimeForQuizz\":6,\"quizQuestions\":[{\"quizQuestionId\":1658,\"answers\":[{\"answerId\":6204,\"state\":false},{\"answerId\":6203,\"state\":false},{\"answerId\":6205,\"state\":true},{\"answerId\":6206,\"state\":false}]},{\"quizQuestionId\":1661,\"answers\":[{\"answerId\":6216,\"state\":false},{\"answerId\":6215,\"state\":true},{\"answerId\":6217,\"state\":false},{\"answerId\":6218,\"state\":false}]},{\"quizQuestionId\":1650,\"answers\":[{\"answerId\":6174,\"state\":false},{\"answerId\":6172,\"state\":true},{\"answerId\":6171,\"state\":false},{\"answerId\":6173,\"state\":false}]},{\"quizQuestionId\":1651,\"answers\":[{\"answerId\":6176,\"state\":false},{\"answerId\":6175,\"state\":false},{\"answerId\":6178,\"state\":true},{\"answerId\":6177,\"state\":false}]},{\"quizQuestionId\":1664,\"answers\":[{\"answerId\":6227,\"state\":true},{\"answerId\":6228,\"state\":false},{\"answerId\":6229,\"state\":false},{\"answerId\":6230,\"state\":false}]},{\"quizQuestionId\":1660,\"answers\":[{\"answerId\":6213,\"state\":true},{\"answerId\":6214,\"state\":false},{\"answerId\":6211,\"state\":false},{\"answerId\":6212,\"state\":false}]},{\"quizQuestionId\":1667,\"answers\":[{\"answerId\":6241,\"state\":false},{\"answerId\":6240,\"state\":true},{\"answerId\":6242,\"state\":false},{\"answerId\":6239,\"state\":false}]},{\"quizQuestionId\":1657,\"answers\":[{\"answerId\":6200,\"state\":false},{\"answerId\":6202,\"state\":false},{\"answerId\":6199,\"state\":true},{\"answerId\":6201,\"state\":false}]},{\"quizQuestionId\":1654,\"answers\":[{\"answerId\":6190,\"state\":false},{\"answerId\":6188,\"state\":false},{\"answerId\":6187,\"state\":false},{\"answerId\":6189,\"state\":true}]},{\"quizQuestionId\":1666,\"answers\":[{\"answerId\":6236,\"state\":false},{\"answerId\":6238,\"state\":false},{\"answerId\":6235,\"state\":false},{\"answerId\":6237,\"state\":true}]},{\"quizQuestionId\":1656,\"answers\":[{\"answerId\":6196,\"state\":false},{\"answerId\":6197,\"state\":false},{\"answerId\":6195,\"state\":true},{\"answerId\":6198,\"state\":false}]},{\"quizQuestionId\":1648,\"answers\":[{\"answerId\":6166,\"state\":false},{\"answerId\":6164,\"state\":true},{\"answerId\":6163,\"state\":false},{\"answerId\":6165,\"state\":false}]},{\"quizQuestionId\":1662,\"answers\":[{\"answerId\":6219,\"state\":false},{\"answerId\":6221,\"state\":true},{\"answerId\":6222,\"state\":false},{\"answerId\":6220,\"state\":false}]},{\"quizQuestionId\":1655,\"answers\":[{\"answerId\":6191,\"state\":true},{\"answerId\":6194,\"state\":false},{\"answerId\":6192,\"state\":false},{\"answerId\":6193,\"state\":false}]},{\"quizQuestionId\":1663,\"answers\":[{\"answerId\":6223,\"state\":true},{\"answerId\":6226,\"state\":false},{\"answerId\":6224,\"state\":false},{\"answerId\":6225,\"state\":false}]},{\"quizQuestionId\":1659,\"answers\":[{\"answerId\":6209,\"state\":false},{\"answerId\":6207,\"state\":false},{\"answerId\":6208,\"state\":true},{\"answerId\":6210,\"state\":false}]},{\"quizQuestionId\":1649,\"answers\":[{\"answerId\":6168,\"state\":true},{\"answerId\":6169,\"state\":false},{\"answerId\":6170,\"state\":false},{\"answerId\":6167,\"state\":false}]},{\"quizQuestionId\":1652,\"answers\":[{\"answerId\":6180,\"state\":false},{\"answerId\":6179,\"state\":false},{\"answerId\":6182,\"state\":false},{\"answerId\":6181,\"state\":true}]},{\"quizQuestionId\":1665,\"answers\":[{\"answerId\":6232,\"state\":false},{\"answerId\":6231,\"state\":false},{\"answerId\":6233,\"state\":true},{\"answerId\":6234,\"state\":false}]},{\"quizQuestionId\":1653,\"answers\":[{\"answerId\":6185,\"state\":true},{\"answerId\":6184,\"state\":false},{\"answerId\":6183,\"state\":false},{\"answerId\":6186,\"state\":false}]}]}",
+"method": "POST",
+"mode": "cors",
+"credentials": "include"
+});
+if:
+http.status 204
+fetch "fetch("https://api.itstudy.uz/api/LMS/Certificate/CreateOrGetCertificate?courseId=2252&certificateType=30", {
+"headers": {
+"accept": "application/octet-stream",
+"accept-language": "uz-Latn-UZ",
+"authorization": "Bearer TOKEn",
+"priority": "u=1, i",
+"sec-ch-ua": "\"Chromium\";v=\"146\", \"Not-A.Brand\";v=\"24\", \"Google Chrome\";v=\"146\"",
+"sec-ch-ua-mobile": "?0",
+"sec-ch-ua-platform": "\"Linux\"",
+"sec-fetch-dest": "empty",
+"sec-fetch-mode": "cors",
+"sec-fetch-site": "same-site"
+},
+"referrer": "https://itstudy.uz/",
+"body": null,
+"method": "POST",
+"mode": "cors",
+"credentials": "include"
+});"
+return thats.ok == success
+
+fetch("https://api.itstudy.uz/api/LMS/QuizResult/GetQuizDataQuizResults?quizId=306", {
+"headers": {
+"accept": "application/json",
+"accept-language": "uz-Latn-UZ",
+"authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoia29taWxqb25vdl9rYW1yb25iZWsiLCJqdGkiOiI5NGY0MmY4Ni04MjJmLTRjZmUtOTI0YS0zZDJmZGRlNDE1MzUiLCJGdWxsTmFtZSI6IktBTVJPTkJFSyBLT01JTEpPTk9WIEtPWklNSk9OIE_igJhH4oCYTEkiLCJJZCI6IjIxMDEzMCIsIlNwSW5zdGl0dXRpb25JZCI6IjAiLCJTdGFmZklkIjoiMjAyOTE4IiwiU3RhZmZJbWFnZUZpbGVJZCI6IiIsIlN0dWRlbnRJZCI6IiIsIk1haW5Sb2xlSWQiOiI0IiwiQWxsUm9sZXMiOiLQodGC0YPQtNC10L3RgiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6ItCh0YLRg9C00LXQvdGCIiwiZXhwIjoxNzc1NzgyNjQzLCJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjYxOTU1IiwiYXVkIjoiaHR0cDovL2xvY2FsaG9zdDo0MjAwIn0.tX6zSdyI0bbPmFrZjk4ZQVvoE4UuV9hFO8H8lqqXKvY",
+"priority": "u=1, i",
+"sec-ch-ua": "\"Chromium\";v=\"146\", \"Not-A.Brand\";v=\"24\", \"Google Chrome\";v=\"146\"",
+"sec-ch-ua-mobile": "?0",
+"sec-ch-ua-platform": "\"Linux\"",
+"sec-fetch-dest": "empty",
+"sec-fetch-mode": "cors",
+"sec-fetch-site": "same-site"
+},
+"referrer": "https://itstudy.uz/",
+"body": null,
+"method": "GET",
+"mode": "cors",
+"credentials": "include"
+});
+
+{
+"quizName": "Yakuniy test",
+"spQuizTimeId": 1,
+"quizTime": 40,
+"maxScore": 100.0,
+"numberOfQuiz": 20,
+"passingScore": 50.0,
+"numberAttempts": 9999,
+"deadline": null,
+"numberOfUserAttempt": 0,
+"quizType": 40,
+"isPossibility": true,
+"quizResults": []
+}
+
+agar bo'lsa
+{
+"quizName": "Yakuniy test",
+"spQuizTimeId": 1,
+"quizTime": 40,
+"maxScore": 100.0,
+"numberOfQuiz": 20,
+"passingScore": 50.0,
+"numberAttempts": 9999,
+"deadline": null,
+"numberOfUserAttempt": 3,
+"quizType": 40,
+"isPossibility": true,
+"quizResults": [
+{
+"quizId": 306,
+"staffId": 202983,
+"userId": 210213,
+"correctAnswerResult": 0.0,
+"wrongAnswerResult": null,
+"attempt": 1,
+"percentOfQuizCorrectAnswer": 0.0,
+"finishedDate": "2026-04-10T01:33:16.2882729",
+"passTestStatus": 1
+},
+{
+"quizId": 306,
+"staffId": 202983,
+"userId": 210213,
+"correctAnswerResult": 0.0,
+"wrongAnswerResult": null,
+"attempt": 1,
+"percentOfQuizCorrectAnswer": 0.0,
+"finishedDate": "2026-04-10T01:30:18.8584352",
+"passTestStatus": 1
+},
+{
+"quizId": 306,
+"staffId": 202983,
+"userId": 210213,
+"correctAnswerResult": 0.0,
+"wrongAnswerResult": null,
+"attempt": 1,
+"percentOfQuizCorrectAnswer": 0.0,
+"finishedDate": "2026-04-10T01:28:36.8939199",
+"passTestStatus": 1
+}
+]
+}
+
+get user enrolled courses
+fetch("https://api.itstudy.uz/api/LMS/CourseProgress/GetCourseStatisticsByStaffId", {
+"headers": {
+"accept": "application/json",
+"accept-language": "uz-Latn-UZ",
+"authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..dMhrm35SidbFeO5aF12BIxHGU4qX7bb2qefILkNOoag",
+"priority": "u=1, i",
+"sec-ch-ua": "\"Chromium\";v=\"146\", \"Not-A.Brand\";v=\"24\", \"Google Chrome\";v=\"146\"",
+"sec-ch-ua-mobile": "?0",
+"sec-ch-ua-platform": "\"Linux\"",
+"sec-fetch-dest": "empty",
+"sec-fetch-mode": "cors",
+"sec-fetch-site": "same-site"
+},
+"referrer": "https://itstudy.uz/",
+"body": null,
+"method": "GET",
+"mode": "cors",
+"credentials": "include"
+});
+
+{
+"totalItems": 1,
+"items": [
+{
+"courseName": "INGLIZ TILI",
+"percentProgress": 0.0,
+"staffId": 0,
+"userId": 210213,
+"courseId": 2252,
+"isGetCertificate": false,
+"courseTypeStr": null,
+"startDate": "2026-04-10T01:33:16.1809053",
+"endDate": null,
+"isFinishCourse": false,
+"numberOfAttempts": null,
+"accumulatedCredits": "/352",
+"progressStatusLevel": 10,
+"checkQuiz": true
+}
+]
+}
+
+agar yo'q bo'lsa
+
+{
+"totalItems": 0,
+"items": []
+}
+
+fetch("https://api.itstudy.uz/api/LMS/Certificate/GetCertificatesByUserId", {
+"headers": {
+"accept": "application/json",
+"accept-language": "uz-Latn-UZ",
+"authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..dMhrm35SidbFeO5aF12BIxHGU4qX7bb2qefILkNOoag",
+"priority": "u=1, i",
+"sec-ch-ua": "\"Chromium\";v=\"146\", \"Not-A.Brand\";v=\"24\", \"Google Chrome\";v=\"146\"",
+"sec-ch-ua-mobile": "?0",
+"sec-ch-ua-platform": "\"Linux\"",
+"sec-fetch-dest": "empty",
+"sec-fetch-mode": "cors",
+"sec-fetch-site": "same-site"
+},
+"referrer": "https://itstudy.uz/",
+"body": null,
+"method": "GET",
+"mode": "cors",
+"credentials": "include"
+});
+
+[]
+
+agar bor bo'lsa
+
+[
+{
+"id": "2f0ae899-2c4c-4d8b-9cf0-08de95f14561",
+"courseId": 2250,
+"staffId": 45524,
+"userId": 46454,
+"certificateSeria": "OT",
+"certificateNumber": "2622506522",
+"studentFullName": "АБДУЖАББОРОВ ДИЛЁРБЕК АБДУҚАҲҲОР ЎҒЛИ",
+"studentWorkPlace": "Maktabda",
+"studentPosition": "O'quvchi-",
+"courseName": "ELEKTRON TIJORAT",
+"givenTime": "2026-04-09T13:46:52.2691597",
+"fullNameResponsible": null,
+"workPositionResponsible": null,
+"certificateValidityPeriod": "2028-04-08T08:46:52.2691601",
+"certificateFileName": null,
+"certificateType": 30
+},
+{
+"id": "f73587d8-f169-44db-f597-08de9506c4d3",
+"courseId": 2252,
+"staffId": 45524,
+"userId": 46454,
+"certificateSeria": "OT",
+"certificateNumber": "2622521769",
+"studentFullName": "АБДУЖАББОРОВ ДИЛЁРБЕК АБДУҚАҲҲОР ЎҒЛИ",
+"studentWorkPlace": "Maktabda",
+"studentPosition": "O'quvchi-",
+"courseName": "INGLIZ TILI",
+"givenTime": "2026-04-09T08:42:42.4506994",
+"fullNameResponsible": null,
+"workPositionResponsible": null,
+"certificateValidityPeriod": "2028-04-08T03:42:42.4506998",
+"certificateFileName": null,
+"certificateType": 30
+}
+]
+
+##### gpmId=0
+
+
+
+
+
+
+
+
+buni 5tashabbus apida hujjat malumotlarni tuiri
+IdentityDocumentList: [{
+                        id: 1,
+                        name: "Гувоҳнома"
+                    }, {
+                        id: 2,
+                        name: "Паспорт"
+                    }, {
+                        id: 3,
+                        name: "Фуқаролиги бўлмаган шахсга берилган ҳужжат"
+                    }, {
+                        id: 4,
+                        name: "Чет эл фуқаросининг ҳужжати"
+                    }, {
+                        id: 5,
+                        name: "ID-карта"
+                    }],
+                    
+                    
+                    
+                    
+                    
+                    IdentityDocumentList: [{
+                        id: 1,
+                        name: "Гувоҳнома"
+                    }, {
+                        id: 2,
+                        name: "Паспорт"
+                    }, {
+                        id: 3,
+                        name: "Фуқаролиги бўлмаган шахсга берилган ҳужжат"
+                    }, {
+                        id: 4,
+                        name: "Чет эл фуқаросининг ҳужжати"
+                    }, {
+                        id: 5,
+                        name: "ID-карта"
+                    }],
+                    SportTypeClassifierList: [],
+                    SportTitleList: [],
+                    OrganizationList: [],
+                    lang: localStorage.getItem("locale") || "uz_latn",
+                    DocumentSeriesList: [{
+                        id: 13,
+                        identitydocumentid: 1,
+                        code: "I-AN",
+                        name: "I-AN"
+                    }, {
+                        id: 12,
+                        identitydocumentid: 1,
+                        code: "I-BH",
+                        name: "I-BH"
+                    }, {
+                        id: 4,
+                        identitydocumentid: 1,
+                        code: "I-FR",
+                        name: "I-FR"
+                    }, {
+                        id: 11,
+                        identitydocumentid: 1,
+                        code: "I-GZ",
+                        name: "I-GZ"
+                    }, {
+                        id: 3,
+                        identitydocumentid: 1,
+                        code: "I-HR",
+                        name: "I-HR"
+                    }, {
+                        id: 8,
+                        identitydocumentid: 1,
+                        code: "I-NA",
+                        name: "I-NA"
+                    }, {
+                        id: 9,
+                        identitydocumentid: 1,
+                        code: "I-NV",
+                        name: "I-NV"
+                    }, {
+                        id: 10,
+                        identitydocumentid: 1,
+                        code: "I-QD",
+                        name: "I-QD"
+                    }, {
+                        id: 14,
+                        identitydocumentid: 1,
+                        code: "I-QQ",
+                        name: "I-QQ"
+                    }, {
+                        id: 7,
+                        identitydocumentid: 1,
+                        code: "I-SM",
+                        name: "I-SM"
+                    }, {
+                        id: 6,
+                        identitydocumentid: 1,
+                        code: "I-SR",
+                        name: "I-SR"
+                    }, {
+                        id: 5,
+                        identitydocumentid: 1,
+                        code: "I-SU",
+                        name: "I-SU"
+                    }, {
+                        id: 1,
+                        identitydocumentid: 1,
+                        code: "I-TN",
+                        name: "I-TN"
+                    }, {
+                        id: 2,
+                        identitydocumentid: 1,
+                        code: "I-TV",
+                        name: "I-TV"
+                    }, {
+                        id: 28,
+                        identitydocumentid: 1,
+                        code: "II-AN",
+                        name: "II-AN"
+                    }, {
+                        id: 27,
+                        identitydocumentid: 1,
+                        code: "II-BH",
+                        name: "II-BH"
+                    }, {
+                        id: 19,
+                        identitydocumentid: 1,
+                        code: "II-FR",
+                        name: "II-FR"
+                    }, {
+                        id: 26,
+                        identitydocumentid: 1,
+                        code: "II-GZ",
+                        name: "II-GZ"
+                    }, {
+                        id: 18,
+                        identitydocumentid: 1,
+                        code: "II-HR",
+                        name: "II-HR"
+                    }, {
+                        id: 31,
+                        identitydocumentid: 1,
+                        code: "II-KS",
+                        name: "II-KS"
+                    }, {
+                        id: 23,
+                        identitydocumentid: 1,
+                        code: "II-NA",
+                        name: "II-NA"
+                    }, {
+                        id: 24,
+                        identitydocumentid: 1,
+                        code: "II-NV",
+                        name: "II-NV"
+                    }, {
+                        id: 25,
+                        identitydocumentid: 1,
+                        code: "II-QD",
+                        name: "II-QD"
+                    }, {
+                        id: 29,
+                        identitydocumentid: 1,
+                        code: "II-QQ",
+                        name: "II-QQ"
+                    }, {
+                        id: 22,
+                        identitydocumentid: 1,
+                        code: "II-SM",
+                        name: "II-SM"
+                    }, {
+                        id: 21,
+                        identitydocumentid: 1,
+                        code: "II-SR",
+                        name: "II-SR"
+                    }, {
+                        id: 20,
+                        identitydocumentid: 1,
+                        code: "II-SU",
+                        name: "II-SU"
+                    }, {
+                        id: 16,
+                        identitydocumentid: 1,
+                        code: "II-TN",
+                        name: "II-TN"
+                    }, {
+                        id: 30,
+                        identitydocumentid: 1,
+                        code: "II-TS",
+                        name: "II-TS"
+                    }, {
+                        id: 17,
+                        identitydocumentid: 1,
+                        code: "II-TV",
+                        name: "II-TV"
+                    }, {
+                        id: 37,
+                        identitydocumentid: 1,
+                        code: "III-AN",
+                        name: "III-AN"
+                    }, {
+                        id: 38,
+                        identitydocumentid: 1,
+                        code: "III-BH",
+                        name: "III-BH"
+                    }, {
+                        id: 46,
+                        identitydocumentid: 1,
+                        code: "III-FR",
+                        name: "III-FR"
+                    }, {
+                        id: 48,
+                        identitydocumentid: 1,
+                        code: "III-GZ",
+                        name: "III-GZ"
+                    }, {
+                        id: 40,
+                        identitydocumentid: 1,
+                        code: "III-HR",
+                        name: "III-HR"
+                    }, {
+                        id: 35,
+                        identitydocumentid: 1,
+                        code: "III-NA",
+                        name: "III-NA"
+                    }, {
+                        id: 39,
+                        identitydocumentid: 1,
+                        code: "III-NV",
+                        name: "III-NV"
+                    }, {
+                        id: 45,
+                        identitydocumentid: 1,
+                        code: "III-QD",
+                        name: "III-QD"
+                    }, {
+                        id: 43,
+                        identitydocumentid: 1,
+                        code: "III-QQ",
+                        name: "III-QQ"
+                    }, {
+                        id: 44,
+                        identitydocumentid: 1,
+                        code: "III-SM",
+                        name: "III-SM"
+                    }, {
+                        id: 36,
+                        identitydocumentid: 1,
+                        code: "III-SR",
+                        name: "III-SR"
+                    }, {
+                        id: 32,
+                        identitydocumentid: 1,
+                        code: "III-SU",
+                        name: "III-SU"
+                    }, {
+                        id: 15,
+                        identitydocumentid: 1,
+                        code: "III-TN",
+                        name: "III-TN"
+                    }, {
+                        id: 34,
+                        identitydocumentid: 1,
+                        code: "III-TV",
+                        name: "III-TV"
+                    }, {
+                        id: 47,
+                        identitydocumentid: 1,
+                        code: "T",
+                        name: "T"
+                    }, {
+                        id: 33,
+                        identitydocumentid: 1,
+                        code: "TA",
+                        name: "TA"
+                    }],
